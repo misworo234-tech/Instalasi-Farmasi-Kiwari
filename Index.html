@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSTALASI FARMASI - Portal Informasi Obat RSUD Bandung Kiwari</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kiwari: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            background-image: linear-gradient(
+                to bottom, 
+                rgba(241, 245, 249, 0.94) 0%, 
+                rgba(241, 245, 249, 0.97) 100%
+            ), url('https://images.unsplash.com/photo-1586773860418-d3b31966cfb0?auto=format&fit=crop&q=80&w=1600');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col antialiased pb-12">
+
+    <!-- Google Review Promo Banner Teratas -->
+    <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white py-3 px-4 text-center text-xs sm:text-sm font-semibold shadow-md relative z-50 flex items-center justify-center gap-3 flex-wrap">
+        <span class="flex items-center gap-1.5 text-left">
+            <i class="fa-solid fa-star text-yellow-300 animate-pulse"></i>
+            <span>Bantu kami meningkatkan pelayanan! Berikan ulasan bintang 5 Anda untuk RSUD Bandung Kiwari di Google Maps</span>
+        </span>
+        <a 
+            href="https://search.google.com/local/writereview?placeid=ChIJRZMqpQ_paC4RqbSvTPjNDQU&source=g.page.m._&laa=merchant-review-solicitation" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="bg-white text-orange-700 px-4 py-1.5 rounded-xl text-xs font-bold shadow-lg hover:bg-orange-50 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 shrink-0"
+        >
+            Beri Ulasan Sekarang <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+    </div>
+
+    <!-- Header Navigation Bar Polos -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-teal-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <div>
+                        <h1 class="font-title font-extrabold text-xl tracking-tight text-kiwari-900 leading-tight uppercase">
+                            INSTALASI FARMASI
+                        </h1>
+                        <p class="text-xs font-semibold text-kiwari-600 tracking-wider uppercase">
+                            RSUD Bandung Kiwari
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#katalog-obat" class="text-slate-600 hover:text-kiwari-600 font-semibold text-sm transition duration-150">
+                        <i class="fa-solid fa-pills mr-1.5 text-kiwari-500"></i> Informasi Obat
+                    </a>
+                    <a href="#dagusibu" class="text-slate-600 hover:text-kiwari-600 font-semibold text-sm transition duration-150">
+                        <i class="fa-solid fa-heart-pulse mr-1.5 text-kiwari-500"></i> Edukasi DAGUSIBU
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="favorite-toggle-btn" onclick="toggleFavoritesView()" class="relative p-2.5 rounded-xl border border-slate-200 hover:border-teal-300 hover:bg-teal-50 text-slate-600 hover:text-kiwari-600 transition-all" title="Lihat Favorit">
+                        <i class="fa-solid fa-star text-lg"></i>
+                        <span id="fav-count" class="hidden absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                    <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Rawat Jalan
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6 flex-grow">
+        <!-- Hero Section -->
+        <section class="mb-10 text-center md:text-left py-10 px-6 sm:px-10 rounded-3xl bg-gradient-to-br from-kiwari-800 via-kiwari-900 to-teal-950 text-white relative overflow-hidden shadow-xl">
+            <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-teal-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            <div class="absolute -left-16 -top-16 w-64 h-64 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-25"></div>
+            
+            <div class="relative z-10 max-w-3xl">
+                <span class="bg-teal-500/20 text-teal-300 border border-teal-500/30 text-xs font-bold px-3.5 py-1.5 rounded-full inline-block mb-4">
+                    <i class="fa-solid fa-circle-info mr-1"></i> Layanan Edukasi & Informasi Obat Mandiri Pasien
+                </span>
+                <h2 class="font-title font-extrabold text-3xl sm:text-4xl lg:text-5xl mb-4 leading-tight">
+                    Cari Penggunaan & Aturan Obat Secara Tepat
+                </h2>
+                <p class="text-teal-100 text-sm sm:text-base mb-8 max-w-2xl font-light">
+                    Portal resmi Instalasi Farmasi RSUD Bandung Kiwari untuk membantu pasien memahami nama dagang, dosis kekuatan, cara penggunaan, indikasi, efek samping, dan peringatan khusus obat rawat jalan.
+                </p>
+
+                <!-- Bar Pencarian Pintar -->
+                <div class="relative max-w-xl mx-auto md:mx-0">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass text-teal-600 text-lg"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Ketik nama obat atau merek (contoh: Acarbose, Alprazolam, Candesartan, Insulin)..." 
+                        class="w-full pl-12 pr-28 py-4 bg-white text-slate-800 placeholder-slate-400 rounded-2xl shadow-lg border-2 border-transparent focus:border-teal-400 focus:outline-none text-base transition-all font-medium"
+                    >
+                    <div class="absolute inset-y-1.5 right-1.5 flex items-center">
+                        <button onclick="clearSearch()" class="text-slate-400 hover:text-slate-600 px-3 py-1.5 text-sm mr-1">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Obat Utama -->
+        <section id="katalog-obat" class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Sidebar Kategori Terapi -->
+            <div id="sidebar-kategori" class="lg:col-span-1 space-y-4 transition-all duration-300">
+                <div class="bg-white/95 rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
+                    <button 
+                        onclick="toggleCategoryAccordion()" 
+                        class="w-full flex items-center justify-between p-4 sm:p-5 font-title font-bold text-slate-800 hover:bg-slate-50 transition-all duration-200 group"
+                    >
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-filter text-kiwari-600 group-hover:scale-110 transition-transform"></i>
+                            Kategori Terapi
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span id="accordion-badge" class="bg-kiwari-50 text-kiwari-700 text-xs px-2 py-0.5 rounded-full border border-kiwari-100 font-semibold">Buka</span>
+                            <i id="accordion-chevron" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    
+                    <div id="category-list-container" class="hidden border-t border-slate-100 bg-slate-50/50 p-3 space-y-1 max-h-[500px] overflow-y-auto">
+                        <div id="category-list" class="space-y-1.5 flex flex-col">
+                            <!-- Kategori di-render menggunakan JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Tampilan Utama Daftar Obat -->
+            <div id="main-content-obat" class="lg:col-span-3 space-y-6 transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h3 id="current-category-title" class="font-title font-bold text-2xl text-slate-800">
+                            Silakan Pilih Kategori
+                        </h3>
+                        <p id="drug-results-count" class="text-sm text-slate-500 mt-1">
+                            Klik menu "Kategori Terapi" di samping untuk menelusuri obat.
+                        </p>
+                    </div>
+                    
+                    <!-- Mode Sortir -->
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                        <span class="text-xs text-slate-500 font-medium">Urutkan:</span>
+                        <select id="sort-select" onchange="handleSort(this.value)" class="bg-white border border-slate-200 text-sm rounded-lg px-2.5 py-1.5 text-slate-600 focus:outline-none focus:border-kiwari-500">
+                            <option value="az">Nama A - Z</option>
+                            <option value="za">Nama Z - A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Empty State / Petunjuk Awal -->
+                <div id="empty-state" class="bg-white/80 border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-kiwari-50 rounded-full flex items-center justify-center text-kiwari-600 mx-auto mb-4 border border-kiwari-100">
+                        <i class="fa-solid fa-hand-pointer text-2xl animate-bounce"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-lg mb-1">Mulai Cari Informasi Obat</h4>
+                    <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                        Silakan klik menu <strong class="text-kiwari-600">Kategori Terapi</strong> di panel sebelah kiri Anda, atau gunakan bilah pencarian di atas untuk langsung mencari obat yang Anda inginkan.
+                    </p>
+                </div>
+
+                <!-- Grid Kartu Obat -->
+                <div id="medicine-grid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <!-- Kartu obat di-render menggunakan JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Edukasi DAGUSIBU -->
+        <section id="dagusibu" class="mt-12">
+            <button 
+                onclick="toggleDagusibu()" 
+                class="w-full flex items-center justify-between p-6 rounded-2xl bg-gradient-to-r from-kiwari-700 to-teal-800 text-white font-title font-bold text-base sm:text-lg shadow-md hover:from-kiwari-800 hover:to-teal-900 transition-all duration-200 group"
+            >
+                <span class="flex items-center gap-3">
+                    <span class="p-2 rounded-xl bg-white/10 text-yellow-300 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <span class="text-left">Kenali Prinsip 5M & Edukasi DAGUSIBU (Klik Untuk Melihat)</span>
+                </span>
+                <i id="dagusibu-chevron" class="fa-solid fa-chevron-down text-white/80 transition-transform duration-300"></i>
+            </button>
+
+            <!-- Isi DAGUSIBU -->
+            <div id="dagusibu-content" class="hidden mt-4 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-3xl border border-teal-100 shadow-inner p-6 sm:p-10">
+                <div class="text-center mb-10">
+                    <span class="bg-kiwari-100 text-kiwari-800 text-xs font-bold px-3.5 py-1.5 rounded-full inline-block mb-3">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> Standar Keamanan Obat Nasional
+                    </span>
+                    <h3 class="font-title font-extrabold text-2xl sm:text-3xl text-slate-800">
+                        Prinsip Menjaga Keamanan Terapi Obat Anda
+                    </h3>
+                    <p class="text-sm text-slate-600 mt-2 max-w-xl mx-auto leading-relaxed">
+                        Panduan praktis agar seluruh pasien dan keluarga terhindar dari kesalahan penggunaan obat serta mengoptimalkan kepatuhan konsumsi obat mandiri.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-teal-100 text-kiwari-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">DA</div>
+                        <h4 class="font-bold text-slate-800 mb-2">Dapatkan Obat</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Pastikan Anda membeli obat di sarana resmi seperti Instalasi Farmasi RSUD Bandung Kiwari, Apotek berizin, atau Puskesmas guna menjamin keaslian obat.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">GU</div>
+                        <h4 class="font-bold text-slate-800 mb-2">Gunakan Obat</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Patuhi dosis, waktu pemakaian, dan cara minum sesuai petunjuk dokter/apoteker. Jangan menghentikan antibiotik atau obat kronis tanpa instruksi medis.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">SI</div>
+                        <h4 class="font-bold text-slate-800 mb-2">Simpan Obat</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Simpan obat pada wadah aslinya, terlindung dari sinar matahari langsung, kelembaban, serta jauh dari jangkauan anak-anak. Perhatikan suhu penyimpanan yang tertera.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-rose-100 text-rose-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">BU</div>
+                        <h4 class="font-bold text-slate-800 mb-2">Buang Obat</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Hancurkan obat dan kemasannya terlebih dahulu sebelum dibuang, untuk menghindari daur ulang obat ilegal oleh pihak-pihak yang tidak bertanggung jawab.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Singkat Rumah Sakit -->
+        <section class="mt-12 bg-white/95 rounded-3xl p-6 sm:p-8 border border-slate-200/60 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4 text-left">
+                <div>
+                    <h4 class="font-title font-extrabold text-slate-800 text-lg">RSUD Bandung Kiwari</h4>
+                    <p class="text-sm text-slate-500 mt-1 max-w-xl">
+                        Jl. K.H. Wahid Hasyim (Kopo) No. 311, Kelurahan Situsaeur, Kecamatan Bojongloa Kidul, Kota Bandung, Jawa Barat.
+                    </p>
+                </div>
+            </div>
+            <div class="text-center md:text-right shrink-0">
+                <p class="text-sm font-semibold text-kiwari-600 italic">
+                    "Unggul dalam Layanan, Tulus dalam Pengabdian"
+                </p>
+                <p class="text-xs text-slate-400 mt-1">
+                    Jam Operasional Farmasi: 24 Jam (UGD) & Rawat Jalan (Jam Kerja)
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Detail Obat -->
+    <div id="medicine-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div onclick="closeModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        
+        <!-- Konten Modal -->
+        <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl relative z-10 animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-kiwari-700 to-teal-600 text-white p-6 relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 w-8 h-8 rounded-full flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-badge" class="bg-teal-500/30 text-teal-100 border border-teal-400/30 text-xs font-bold px-2.5 py-1 rounded-full inline-block mb-2">
+                    Kategori Obat
+                </span>
+                <h3 id="modal-drug-name" class="font-title font-extrabold text-2xl sm:text-3xl">
+                    Nama Obat Generik
+                </h3>
+                <p id="modal-brands" class="text-teal-100 text-sm mt-1 italic">
+                    Nama Dagang: Merek A, Merek B, Merek C
+                </p>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-5 text-slate-700">
+                <!-- Baris Dosis & Penggunaan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/60">
+                        <span class="text-xs text-slate-400 font-bold block uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-weight-hanging text-kiwari-600 mr-1"></i> Dosis & Kekuatan Sediaan
+                        </span>
+                        <p id="modal-strength" class="text-sm font-semibold text-slate-800">-</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/60">
+                        <span class="text-xs text-slate-400 font-bold block uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-clock text-kiwari-600 mr-1"></i> Cara Penggunaan / Aturan Pakai
+                        </span>
+                        <p id="modal-usage" class="text-sm font-semibold text-slate-800">-</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-800 border-b border-slate-100 pb-1.5 mb-2 flex items-center gap-1.5">
+                        <span class="w-1.5 h-4 bg-kiwari-500 rounded-sm inline-block"></span>
+                        Indikasi Utama
+                    </h4>
+                    <p id="modal-indications" class="text-sm leading-relaxed text-slate-600">-</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-rose-800 border-b border-rose-50 pb-1.5 mb-2 flex items-center gap-1.5">
+                        <span class="w-1.5 h-4 bg-rose-500 rounded-sm inline-block"></span>
+                        Efek Samping Umum
+                    </h4>
+                    <p id="modal-side-effects" class="text-sm leading-relaxed text-slate-600">-</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-amber-800 border-b border-amber-50 pb-1.5 mb-2 flex items-center gap-1.5">
+                        <span class="w-1.5 h-4 bg-amber-500 rounded-sm inline-block"></span>
+                        Perhatian Khusus & Peringatan
+                    </h4>
+                    <p id="modal-warnings" class="text-sm leading-relaxed text-slate-600 bg-amber-50/50 p-3 rounded-lg border border-amber-200/50">-</p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-50 p-4 border-t border-slate-100 flex items-center justify-between">
+                <button id="modal-fav-btn" class="flex items-center gap-2 text-sm text-slate-600 hover:text-kiwari-600 px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-100 transition-all">
+                    <i class="fa-regular fa-star"></i> Tambah Favorit
+                </button>
+                <button onclick="closeModal()" class="bg-kiwari-600 hover:bg-kiwari-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-teal-100">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-sm px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all transform translate-y-10 opacity-0 duration-300">
+        <span id="toast-icon" class="text-teal-400"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toast-message">Pesan sukses disini</span>
+    </div>
+
+    <!-- Footer Halaman (Polosan Minimalis) -->
+    <footer class="mt-20 border-t border-slate-200 bg-white/90 py-10 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-slate-600 text-sm mb-8 border-b border-slate-100 pb-8">
+                <div class="space-y-3 text-center md:text-left">
+                    <div>
+                        <span class="font-title font-black text-lg tracking-wider text-kiwari-900 uppercase block">INSTALASI FARMASI</span>
+                    </div>
+                    <p class="text-slate-500 font-medium italic">
+                        “Unggul dalam Layanan, Tulus dalam Pengabdian”
+                    </p>
+                    <p class="text-kiwari-700 font-bold text-base mt-2">
+                        Salam Sehat dari Kiwari!
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-center md:text-left">
+                    <h5 class="font-bold text-slate-800 uppercase tracking-wider text-xs font-title">Lokasi & Alamat Kantor</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        RSUD Bandung Kiwari<br>
+                        JL. K.H. Wahid Hasyim (Kopo) No. 311, Kelurahan Situsaeur, Kecamatan Bojongloa Kidul, Kota Bandung, Jawa Barat.
+                    </p>
+                </div>
+
+                <div class="space-y-3 text-center md:text-left">
+                    <h5 class="font-bold text-slate-800 uppercase tracking-wider text-xs font-title">Hubungi Pelayanan Farmasi</h5>
+                    <p class="text-xs text-slate-500">
+                        Jika Anda memiliki pertanyaan darurat mengenai resep rawat jalan, hubungi nomor kontak resmi kami:
+                    </p>
+                    <div class="flex flex-col gap-2 items-center md:items-start">
+                        <a 
+                            href="https://wa.me/6282260757932" 
+                            target="_blank" 
+                            class="inline-flex items-center gap-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl shadow-sm transition-all hover:scale-105"
+                        >
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            082260757932 (WhatsApp)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400 space-y-1">
+                <p><strong>Instalasi Farmasi RSUD Bandung Kiwari</strong> © 2026. Hak Cipta Dilindungi.</p>
+                <p class="text-[11px] leading-relaxed">Seluruh informasi obat yang tersedia dalam portal ini disadur dari formularium obat resmi dan ditujukan untuk mengedukasi masyarakat mengenai kepatuhan konsumsi obat mandiri di rumah.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Database obat super detail & lengkap yang diambil secara runtut dari image_a3542a.jpg
+        const medicineDatabase = [
+            // --- JANTUNG & PEMBULUH DARAH ---
+            {
+                id: 'amiodarone-200',
+                name: 'Amiodarone 200 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Cordarone, Tiaryt, Amiodarone HCl',
+                strength: 'Tablet 200 mg',
+                usage: '1-2 kali sehari 1 tablet, sesudah makan atau sesuai arahan spesialis.',
+                indications: 'Terapi dan pencegahan aritmia ventrikel berat, gangguan irama jantung supraventrikel.',
+                sideEffects: 'Mikrodeposit kornea mata (bersifat reversibel), gangguan tiroid (hiper/hipotiroidisme), sensitivitas cahaya.',
+                warnings: 'Dibutuhkan monitor EKG berkala, tes fungsi tiroid, fungsi paru, dan enzim hati.'
+            },
+            {
+                id: 'amlodipine-5',
+                name: 'Amlodipine 5 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Norvask, Divask, Amcor, Amlodipine Besylate',
+                strength: 'Tablet 5 mg',
+                usage: '1 kali sehari 1 tablet, sebelum atau sesudah makan, sebaiknya pagi hari.',
+                indications: 'Hipertensi (tekanan darah tinggi) esensial dan Angina Pektoris stabil kronis.',
+                sideEffects: 'Kaki bengkak (edema perifer), sakit kepala ringan, wajah memerah hangat (flushing), rasa lelah.',
+                warnings: 'Gunakan dengan hati-hati pada pasien gangguan fungsi hati berat dan lansia.'
+            },
+            {
+                id: 'amlodipine-10',
+                name: 'Amlodipine 10 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Norvask 10, Divask 10, Amlodipine Besylate 10',
+                strength: 'Tablet 10 mg',
+                usage: '1 kali sehari 1 tablet, sebelum/sesudah makan.',
+                indications: 'Hipertensi derajat sedang-berat, Angina vasospastik.',
+                sideEffects: 'Edema perifer signifikan, palpitasi, sakit kepala, kelelahan.',
+                warnings: 'Pantau tekanan darah berkala. Hubungi dokter jika terjadi pembengkakan ekstremitas yang parah.'
+            },
+            {
+                id: 'apixaban-2.5',
+                name: 'Apixaban 2.5 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Eliquis 2.5',
+                strength: 'Tablet Pelepasan Lambat 2.5 mg',
+                usage: '2 kali sehari 1 tablet (tiap 12 jam), dengan atau tanpa makanan.',
+                indications: 'Pencegahan stroke dan emboli sistemik pada pasien fibrilasi atrium non-valvular.',
+                sideEffects: 'Perdarahan minor, mimisan, hematoma, anemia.',
+                warnings: 'Gunakan dengan hati-hati pada pasien dengan riwayat perdarahan aktif atau gangguan ginjal.'
+            },
+            {
+                id: 'apixaban-5',
+                name: 'Apixaban 5 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Eliquis 5',
+                strength: 'Tablet Pelepasan Lambat 5 mg',
+                usage: '2 kali sehari 1 tablet (tiap 12 jam) secara konsisten.',
+                indications: 'Terapi tromboemboli vena (DVT) dan emboli paru (PE).',
+                sideEffects: 'Memar, pendarahan saluran cerna, pusing.',
+                warnings: 'Jangan menghentikan konsumsi obat secara tiba-tiba tanpa berkonsultasi dengan dokter jantung.'
+            },
+            {
+                id: 'arixtra-2.5',
+                name: 'Fondaparinux Sodium 2.5 mg (Arixtra)',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Arixtra Inj',
+                strength: 'Cairan Injeksi pre-filled syringe 2.5 mg / 0.5 mL',
+                usage: '1 kali sehari disuntikkan secara subkutan (di bawah kulit perut) sesuai instruksi medis.',
+                indications: 'Pencegahan gangguan tromboemboli vena pasca-operasi ortopedi mayor atau serangan jantung koroner akut.',
+                sideEffects: 'Pendarahan di area suntikan, anemia, insomnia.',
+                warnings: 'Hanya digunakan di bawah pengawasan medis ketat. Kontraindikasi pada gangguan ginjal berat.'
+            },
+            {
+                id: 'arixtra-7.5',
+                name: 'Fondaparinux Sodium 7.5 mg (Arixtra)',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Arixtra Inj 7.5',
+                strength: 'Cairan Injeksi pre-filled syringe 7.5 mg / 0.6 mL',
+                usage: 'Disuntikkan secara subkutan sesuai petunjuk spesifik dokter jantung.',
+                indications: 'Terapi tromboemboli vena akut (DVT dan PE) dalam kombinasi dengan warfarin.',
+                sideEffects: 'Pendarahan berat, trombositopenia, peningkatan transaminase.',
+                warnings: 'Wajib dipantau ketat nilai hemoglobin dan status perdarahan fisik.'
+            },
+            {
+                id: 'atorvastatin-10',
+                name: 'Atorvastatin Calcium 10 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Lipitor 10, Atofar 10, Atorvastatin',
+                strength: 'Tablet Salut Selaput 10 mg',
+                usage: '1 kali sehari 1 tablet pada malam hari sebelum tidur.',
+                indications: 'Terapi hiperkolesterolemia untuk menurunkan kolesterol total, LDL, dan trigliserida.',
+                sideEffects: 'Sakit kepala, nyeri otot (mialgia) ringan, sembelit, mual.',
+                warnings: 'Hentikan penggunaan dan hubungi dokter jika Anda mengalami nyeri otot tanpa sebab yang jelas.'
+            },
+            {
+                id: 'atorvastatin-20',
+                name: 'Atorvastatin Calcium 20 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Lipitor 20, Atofar 20, Atorsan',
+                strength: 'Tablet Salut Selaput 20 mg',
+                usage: '1 kali sehari 1 tablet pada malam hari sebelum tidur.',
+                indications: 'Pencegahan penyakit jantung koroner dan hiperkolesterolemia primer.',
+                sideEffects: 'Nyeri sendi, infeksi saluran kemih ringan, dispepsia.',
+                warnings: 'Gunakan kontrasepsi yang efektif jika Anda adalah wanita usia subur (berisiko teratogenik).'
+            },
+            {
+                id: 'atorvastatin-40',
+                name: 'Atorvastatin Calcium 40 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Lipitor 40, Atofar 40',
+                strength: 'Tablet Salut Selaput 40 mg',
+                usage: '1 kali sehari 1 tablet di malam hari.',
+                indications: 'Terapi hiperkolesterolemia berat, penurunan risiko kardiovaskular pada pasien berisiko tinggi.',
+                sideEffects: 'Mialgia parah, peningkatan kreatinin kinase, insomnia.',
+                warnings: 'Dibutuhkan pemantauan berkala tes fungsi hati (SGOT/SGPT).'
+            },
+            {
+                id: 'bisoprolol-1.25',
+                name: 'Bisoprolol Fumarate 1.25 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Concor 1.25, Bipro 1.25',
+                strength: 'Tablet Salut Selaput 1.25 mg',
+                usage: '1 kali sehari 1 tablet pada pagi hari sesudah makan.',
+                indications: 'Terapi awal gagal jantung kronis stabil, dikombinasikan dengan ACE inhibitor.',
+                sideEffects: 'Tangan/kaki dingin, pusing, lelah, bradikardia ringan.',
+                warnings: 'Merupakan dosis titrasi awal. Jangan mengubah dosis tanpa arahan spesialis.'
+            },
+            {
+                id: 'bisoprolol-2.5',
+                name: 'Bisoprolol Fumarate 2.5 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Concor 2.5, Bipro 2.5, Bisoprolol HCl',
+                strength: 'Tablet Salut Selaput 2.5 mg',
+                usage: '1 kali sehari 1 tablet, diminum pagi hari sesudah makan.',
+                indications: 'Terapi pemeliharaan gagal jantung kronis stabil derajat sedang-berat.',
+                sideEffects: 'Bradikardia, hipotensi, gangguan tidur, kelelahan fisik.',
+                warnings: 'Jangan menghentikan obat secara mendadak karena risiko eksaserbasi angina.'
+            },
+            {
+                id: 'bisoprolol-5',
+                name: 'Bisoprolol Fumarate 5 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Concor 5, Bipro 5',
+                strength: 'Tablet Salut Selaput 5 mg',
+                usage: '1 kali sehari 1 tablet pagi hari sesudah makan.',
+                indications: 'Hipertensi esensial, Angina Pektoris, regulasi aritmia.',
+                sideEffects: 'Kelelahan ekstrem, bradikardia berat, bronkospasme pada asma.',
+                warnings: 'Gunakan dengan hati-hati jika memiliki riwayat asma bronkial atau PPOK.'
+            },
+            {
+                id: 'bisoprolol-10',
+                name: 'Bisoprolol Fumarate 10 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Concor 10, Bisoprolol 10',
+                strength: 'Tablet Salut Selaput 10 mg',
+                usage: '1 kali sehari 1 tablet pada pagi hari.',
+                indications: 'Hipertensi berat, Angina Pektoris kronis tidak terkontrol dengan dosis rendah.',
+                sideEffects: 'Bradikardia signifikan, pusing saat mendadak berdiri, depresi.',
+                warnings: 'Dibutuhkan kontrol fungsi EKG dan denyut nadi berkala.'
+            },
+            {
+                id: 'candesartan-8',
+                name: 'Candesartan Cilexetil 8 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Blopress, Candecard, Canderin',
+                strength: 'Tablet 8 mg',
+                usage: '1 kali sehari 1 tablet, sebelum atau sesudah makan pada pagi hari.',
+                indications: 'Terapi hipertensi esensial, gagal jantung kronis dengan gangguan fungsi sistolik.',
+                sideEffects: 'Sakit kepala, pusing, hiperkalemia, gangguan ginjal ringan.',
+                warnings: 'Dilarang keras dikonsumsi oleh ibu hamil karena dapat membahayakan janin.'
+            },
+            {
+                id: 'candesartan-16',
+                name: 'Candesartan Cilexetil 16 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Blopress 16, Candecard 16, Canderin 16',
+                strength: 'Tablet 16 mg',
+                usage: '1 kali sehari 1 tablet di pagi hari.',
+                indications: 'Hipertensi berat esensial, proteksi ginjal pasca stroke.',
+                sideEffects: 'Hipotensi ortostatik, pusing berputar, peningkatan kreatinin ginjal.',
+                warnings: 'Lakukan tes kadar kalium dan kreatinin darah secara teratur.'
+            },
+            {
+                id: 'carvedilol-25',
+                name: 'Carvedilol 25 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Dilatrend 25, Blorec 25, Carvedilol',
+                strength: 'Tablet 25 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan.',
+                indications: 'Gagal jantung kongestif stabil derajat sedang-berat, hipertensi esensial.',
+                sideEffects: 'Bradikardia, hipotensi postural, pusing, edema paha/kaki.',
+                warnings: 'Kontraindikasi pada penderita asma bronkial berat atau syok kardiogenik.'
+            },
+            {
+                id: 'clopidogrel-75',
+                name: 'Clopidogrel 75 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Plavix, Clopidogrel Bisulfate, Co-Plavix',
+                strength: 'Tablet Salut Selaput 75 mg',
+                usage: '1 kali sehari 1 tablet, dikonsumsi sesudah makan.',
+                indications: 'Pencegahan sekunder serangan stroke atau infark miokard pada pasien aterosklerosis.',
+                sideEffects: 'Memar, perdarahan (mimisan, gastrointestinal), diare, dispepsia.',
+                warnings: 'Hentikan pemakaian minimal 5-7 hari sebelum menjalani prosedur bedah terencana.'
+            },
+            {
+                id: 'digoxin-0.25',
+                name: 'Digoxin 0.25 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Fargoxin, Digoxin Generik',
+                strength: 'Tablet 0.25 mg',
+                usage: '1 kali sehari 1/2 hingga 1 tablet.',
+                indications: 'Gagal jantung kongestif kronis, regulasi irama fibrilasi atrium kronis.',
+                sideEffects: 'Mual muntah, gangguan visual (melihat halo kuning/hijau), aritmia baru.',
+                warnings: 'Memiliki indeks terapi sempit. Perhatikan tanda toksisitas (hilang nafsu makan, mual parah).'
+            },
+            {
+                id: 'diltiazem-30',
+                name: 'Diltiazem HCl 30 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Herbesser 30, Dilmen 30',
+                strength: 'Tablet 30 mg',
+                usage: '3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Pencegahan serangan Angina Pektoris stabil kronis, terapi hipertensi.',
+                sideEffects: 'Bradikardia, sakit kepala, sembelit, edema pergelangan kaki.',
+                warnings: 'Gunakan dengan pengawasan ketat jika pasien memiliki riwayat gagal ginjal atau hati.'
+            },
+            {
+                id: 'diltiazem-100',
+                name: 'Diltiazem HCl CD 100 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Herbesser CD 100',
+                strength: 'Kapsul Pelepasan Lambat (CD) 100 mg',
+                usage: '1 kali sehari 1 kapsul di pagi hari, telan utuh.',
+                indications: 'Terapi hipertensi esensial jangka panjang, angina pektoris.',
+                sideEffects: 'Sakit kepala, flushing hangat, bradikardia.',
+                warnings: 'Kapsul tidak boleh dikunyah atau dibuka agar pelepasan obat tetap stabil 24 jam.'
+            },
+            {
+                id: 'furosemide-40',
+                name: 'Furosemide 40 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Lasix, Farsix, Impugan, Furosemide',
+                strength: 'Tablet 40 mg',
+                usage: '1 kali sehari 1/2 hingga 1 tablet, diminum pagi hari untuk menghindari sering berkemih malam.',
+                indications: 'Edema paru/ekstremitas akibat gagal jantung, penyakit ginjal atau hati.',
+                sideEffects: 'Hipokalemia (kalium drop), dehidrasi, pusing ortostatik, kram otot.',
+                warnings: 'Disarankan mengonsumsi makanan kaya kalium (pisang, jeruk) selama terapi.'
+            },
+            {
+                id: 'hydralazine-50',
+                name: 'Hydralazine HCl 50 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Apresoline, Hydralazine',
+                strength: 'Tablet 50 mg',
+                usage: '2-4 kali sehari 1/2 hingga 1 tablet sesudah makan.',
+                indications: 'Hipertensi esensial berat resisten (sebagai terapi tambahan).',
+                sideEffects: 'Sakit kepala berdenyut, takikardia refleks, mual muntah, sindrom mirip lupus.',
+                warnings: 'Waspadai jika muncul nyeri sendi atau keluhan otot sistemik (Lupus-like syndrome).'
+            },
+            {
+                id: 'hct-25',
+                name: 'Hydrochlorothiazide (HCT) 25 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'HCT 25, Hydrochlorothiazide',
+                strength: 'Tablet 25 mg',
+                usage: '1 kali sehari 1 tablet di pagi hari.',
+                indications: 'Terapi hipertensi, edema ringan karena gagal jantung kongestif.',
+                sideEffects: 'Kram otot, hipokalemia, peningkatan kadar asam urat darah (hiperurisemia).',
+                warnings: 'Gunakan dengan hati-hati pada penderita gout/asam urat tinggi.'
+            },
+            {
+                id: 'isdn-5',
+                name: 'Isosorbide Dinitrate (ISDN) 5 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Cedocard 5, Farsorbid 5',
+                strength: 'Tablet Sublingual 5 mg',
+                usage: 'Letakkan 1 tablet di bawah lidah (sublingual) saat timbul serangan nyeri dada.',
+                indications: 'Terapi darurat dan pencegahan serangan Angina Pektoris akut.',
+                sideEffects: 'Sakit kepala berdenyut (sangat umum), pusing, flushing wajah, hipotensi postural.',
+                warnings: 'Jangan ditelan utuh untuk efek cepat. Duduk atau berbaringlah saat minum obat ini.'
+            },
+            {
+                id: 'losartan-50',
+                name: 'Losartan Potassium 50 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Cozaar, Angioten, Acetensa',
+                strength: 'Tablet Salut Selaput 50 mg',
+                usage: '1 kali sehari 1 tablet, pagi hari sebelum/sesudah makan.',
+                indications: 'Hipertensi esensial, proteksi ginjal pada nefropati diabetik tipe 2.',
+                sideEffects: 'Pusing, pening ringan, hiperkalemia.',
+                warnings: 'Dilarang bagi wanita hamil karena berisiko toksisitas janin.'
+            },
+            {
+                id: 'losartan-100',
+                name: 'Losartan Potassium 100 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Cozaar 100, Angioten 100',
+                strength: 'Tablet Salut Selaput 100 mg',
+                usage: '1 kali sehari 1 tablet di pagi hari.',
+                indications: 'Terapi hipertensi esensial derajat sedang-berat, pencegahan stroke pada LVH.',
+                sideEffects: 'Hipotensi ortostatik, pusing berputar, lemas, gangguan ginjal.',
+                warnings: 'Pastikan kecukupan hidrasi sebelum memulai dosis tinggi.'
+            },
+            {
+                id: 'nifedipine-10',
+                name: 'Nifedipine 10 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Adalat, Fedipin, Nifedipine',
+                strength: 'Tablet / Kapsul Lunak 10 mg',
+                usage: '3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Pencegahan Angina Pektoris stabil kronis, penanganan darurat hipertensi krisis.',
+                sideEffects: 'Sakit kepala berdenyut, edema pergelangan kaki, flushing, takikardia.',
+                warnings: 'Hindari minum jus grapefruit karena dapat meningkatkan konsentrasi obat dalam darah.'
+            },
+            {
+                id: 'nifedipine-30',
+                name: 'Nifedipine GITS / Oros 30 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Adalat Oros 30',
+                strength: 'Tablet Lepas Lambat (GITS) 30 mg',
+                usage: '1 kali sehari 1 tablet pagi hari, telan utuh.',
+                indications: 'Terapi hipertensi esensial, angina pektoris stabil kronis.',
+                sideEffects: 'Edema tungkai bawah, sakit kepala ringan, kelelahan.',
+                warnings: 'Tablet dirancang rilis lambat 24 jam. Jangan dibelah, digerus, atau dikunyah.'
+            },
+            {
+                id: 'pravastatin-20',
+                name: 'Pravastatin Sodium 20 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Pravachol, Novellast, Pravastatin',
+                strength: 'Tablet 20 mg',
+                usage: '1 kali sehari 1 tablet, dikonsumsi pada malam hari sebelum tidur.',
+                indications: 'Hiperkolesterolemia primer dan dislipidemia campuran, pencegahan koroner.',
+                sideEffects: 'Nyeri otot ringan, mual, sakit kepala, peningkatan transaminase.',
+                warnings: 'Lakukan uji fungsi hati berkala sebelum dan selama pengobatan.'
+            },
+            {
+                id: 'ramipril-5',
+                name: 'Ramipril 5 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Triatec 5, Cardace 5, Ramipril',
+                strength: 'Tablet / Kapsul 5 mg',
+                usage: '1 kali sehari 1 tablet pagi hari sesudah makan.',
+                indications: 'Hipertensi esensial, pencegahan kardiovaskular pasca infark miokard.',
+                sideEffects: 'Batuk kering menetap (efek khas ACE inhibitor), pusing, hipotensi.',
+                warnings: 'Segera hentikan jika timbul pembengkakan pada bibir, wajah, atau lidah (angioedema).'
+            },
+            {
+                id: 'ramipril-10',
+                name: 'Ramipril 10 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Triatec 10, Cardace 10',
+                strength: 'Tablet / Kapsul 10 mg',
+                usage: '1 kali sehari 1 tablet.',
+                indications: 'Hipertensi berat, penanganan disfungsi ventrikel kiri pasca infark miokard.',
+                sideEffects: 'Batuk kering parah, hiperkalemia, gangguan fungsi ginjal sementara.',
+                warnings: 'Pantau fungsi ginjal dan kadar kalium darah secara periodik.'
+            },
+            {
+                id: 'simvastatin-10',
+                name: 'Simvastatin 10 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Zocor, Lipivas, Rechol, Simvastatin',
+                strength: 'Tablet Salut Selaput 10 mg',
+                usage: '1 kali sehari 1 tablet di malam hari sebelum tidur.',
+                indications: 'Terapi hiperkolesterolemia, penurunan kadar LDL dan trigliserida.',
+                sideEffects: 'Sakit kepala, kembung, sembelit, mual, nyeri otot ringan.',
+                warnings: 'Segera laporkan jika Anda merasakan nyeri otot yang aneh atau kram yang tak wajar.'
+            },
+            {
+                id: 'simvastatin-20',
+                name: 'Simvastatin 20 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Zocor 20, Lipivas 20, Simvastatin',
+                strength: 'Tablet Salut Selaput 20 mg',
+                usage: '1 kali sehari 1 tablet di malam hari.',
+                indications: 'Terapi hiperkolesterolemia sedang-berat, pencegahan risiko stroke diabetik.',
+                sideEffects: 'Myopathy (kelemahan otot), gangguan fungsi hati ringan, dispepsia.',
+                warnings: 'Hindari kombinasi dengan antibiotik makrolida (Erythromycin) karena menaikkan kadar obat.'
+            },
+            {
+                id: 'spironolactone-25',
+                name: 'Spironolactone 25 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Aldactone, Letonal, Spironolactone',
+                strength: 'Tablet 25 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan.',
+                indications: 'Hipertensi esensial, edema gagal jantung, asites sirosis hati.',
+                sideEffects: 'Hiperkalemia (kalium melonjak), ginekomastia (payudara pria membesar), pusing.',
+                warnings: 'Hindari suplemen kalium tambahan atau makanan tinggi kalium ekstrem.'
+            },
+            {
+                id: 'spironolactone-100',
+                name: 'Spironolactone 100 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Aldactone 100, Letonal 100',
+                strength: 'Tablet 100 mg',
+                usage: '1-2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Hiperaldosteronisme primer, edema refrakter sirosis hepatik.',
+                sideEffects: 'Hiperkalemia berat, kantuk, ketidakteraturan siklus haid.',
+                warnings: 'Dibutuhkan kontrol elektrolit darah secara periodik.'
+            },
+            {
+                id: 'valsartan-80',
+                name: 'Valsartan 80 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Diovan 80, Valisan 80',
+                strength: 'Tablet Salut Selaput 80 mg',
+                usage: '1 kali sehari 1 tablet pagi hari sebelum atau sesudah makan.',
+                indications: 'Terapi hipertensi esensial, penanganan gagal jantung klinis.',
+                sideEffects: 'Pusing, kelelahan, hipotensi, peningkatan kreatinin.',
+                warnings: 'Kontraindikasi kuat pada ibu hamil.'
+            },
+            {
+                id: 'valsartan-160',
+                name: 'Valsartan 160 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Diovan 160, Valisan 160',
+                strength: 'Tablet Salut Selaput 160 mg',
+                usage: '1 kali sehari 1 tablet.',
+                indications: 'Hipertensi esensial derajat sedang-berat, disfungsi ventrikel kiri pasca stroke.',
+                sideEffects: 'Hipotensi ortostatik parah, hiperkalemia, gangguan ginjal akut.',
+                warnings: 'Lakukan uji fungsi ginjal berkala saat terapi dosis tinggi.'
+            },
+            {
+                id: 'warfarin-2',
+                name: 'Warfarin Sodium 2 mg',
+                category: 'Jantung & Pembuluh Darah',
+                brands: 'Simarc-2, Warfarin',
+                strength: 'Tablet 2 mg',
+                usage: '1 kali sehari 1 tablet pada malam hari pada jam yang sama.',
+                indications: 'Terapi dan profilaksis trombosis vena (DVT), emboli paru, stroke fibrilasi atrium.',
+                sideEffects: 'Pendarahan hebat, memar kulit tanpa sebab, mimisan, gusi berdarah.',
+                warnings: 'Wajib periksa nilai INR darah rutin. Jaga pola makan sayuran hijau tetap stabil (kaya Vit K).'
+            },
+
+            // --- SISTEM SARAF & NYERI ---
+            {
+                id: 'mefenamat-500',
+                name: 'Asam Mefenamat 500 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Ponstan, Mefinal, Asistan, Asam Mefenamat',
+                strength: 'Kaplet 500 mg',
+                usage: '3 kali sehari 1 kaplet, segera sesudah makan.',
+                indications: 'Meredakan nyeri ringan-sedang seperti sakit gigi, sakit kepala, dan nyeri haid.',
+                sideEffects: 'Nyeri ulu hati, mual, diare, risiko tukak lambung kronis.',
+                warnings: 'Hanya dikonsumsi jangka pendek. Kontraindikasi pada tukak lambung aktif.'
+            },
+            {
+                id: 'betahistine-6',
+                name: 'Betahistine Mesylate 6 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Merislon, Vertigosan, Betaserc',
+                strength: 'Tablet 6 mg',
+                usage: '3 kali sehari 1-2 tablet sesudah makan.',
+                indications: 'Pengobatan pusing berputar (vertigo), tinitus, penyakit Meniere.',
+                sideEffects: 'Mual ringan, gangguan pencernaan, sakit kepala.',
+                warnings: 'Hati-hati jika pasien mengidap asma bronkial atau riwayat urtikaria.'
+            },
+            {
+                id: 'betahistine-24',
+                name: 'Betahistine Dihydrochloride 24 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Merislon 24, Vertigosan 24',
+                strength: 'Tablet 24 mg',
+                usage: '2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Vertigo perifer sedang-berat, gangguan vestibular labirin.',
+                sideEffects: 'Dispepsia, kembung, ruam kulit ringan.',
+                warnings: 'Gunakan di bawah pengawasan dokter jika memiliki tumor kelenjar adrenal.'
+            },
+            {
+                id: 'eperisone-50',
+                name: 'Eperisone HCl 50 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Myonal, Eperisone, Forres',
+                strength: 'Tablet Salut Selaput 50 mg',
+                usage: '3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Spasme/kaku otot rangka, kekakuan bahu, nyeri punggung bawah (LBP).',
+                sideEffects: 'Mengantuk, lemas otot, pusing, mual, insomnia.',
+                warnings: 'Dilarang mengemudikan kendaraan karena dapat menimbulkan kantuk/efek relaksasi otot.'
+            },
+            {
+                id: 'flunarizine-5',
+                name: 'Flunarizine HCl 5 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Sibelium 5, Frego 5, Flunarizine',
+                strength: 'Tablet 5 mg',
+                usage: '1 kali sehari 1 tablet menjelang tidur malam.',
+                indications: 'Pencegahan sakit kepala migrain, gangguan vestibular (vertigo).',
+                sideEffects: 'Mengantuk, peningkatan berat badan, kelelahan, depresi.',
+                warnings: 'Tidak untuk mengobati serangan migrain akut. Berisiko gejala Parkinson pada lansia.'
+            },
+            {
+                id: 'flunarizine-10',
+                name: 'Flunarizine HCl 10 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Sibelium 10, Frego 10',
+                strength: 'Tablet 10 mg',
+                usage: '1 kali sehari 1 tablet menjelang tidur.',
+                indications: 'Pencegahan migrain kronis berat, vertigo refrakter.',
+                sideEffects: 'Kantuk berat, kecemasan, tremor kaku mirip Parkinson pada lansia.',
+                warnings: 'Segera hentikan jika timbul gejala kaku atau gemetar otot.'
+            },
+            {
+                id: 'gabapentin-100',
+                name: 'Gabapentin 100 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Alpentin, Neurontin, Gabexal',
+                strength: 'Kapsul 100 mg',
+                usage: '1-3 kali sehari 1 kapsul sesudah makan.',
+                indications: 'Terapi nyeri neuropatik (kerusakan saraf perifer, pasca-herpes, diabetik).',
+                sideEffects: 'Kantuk (sedasi), pusing berputar, lemas, nistagmus.',
+                warnings: 'Jangan mengemudi setelah minum obat ini karena efek kantuk yang kuat.'
+            },
+            {
+                id: 'gabapentin-300',
+                name: 'Gabapentin 300 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Alpentin 300, Neurontin 300, Gabapentin',
+                strength: 'Kapsul 300 mg',
+                usage: '1-3 kali sehari 1 kapsul sesudah makan.',
+                indications: 'Nyeri neuropatik berat, terapi tambahan kejang parsial.',
+                sideEffects: 'Ataksia (gangguan keseimbangan), kelelahan ekstrem, mulut kering.',
+                warnings: 'Beri jeda minimal 2 jam dengan konsumsi obat antasida.'
+            },
+            {
+                id: 'ibuprofen-400',
+                name: 'Ibuprofen 400 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Proris, Bufect, Ibuprofen',
+                strength: 'Tablet Salut Selaput 400 mg',
+                usage: '3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Meredakan nyeri sendi, sakit gigi, migrain, nyeri haid, bengkak radang.',
+                sideEffects: 'Nyeri lambung, heartburn, dispepsia, mual.',
+                warnings: 'Hati-hati jika Anda memiliki riwayat tukak lambung kronis.'
+            },
+            {
+                id: 'ketoprofen-100',
+                name: 'Ketoprofen 100 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Kaltrofene, Profenid, Ketoprofen',
+                strength: 'Tablet Salut Enterik 100 mg',
+                usage: '2-3 kali sehari 1 tablet, segera sesudah makan.',
+                indications: 'Rheumatoid arthritis, osteoarthritis, nyeri pasca trauma/operasi.',
+                sideEffects: 'Dispepsia, sakit kepala, diare, gangguan fungsi ginjal.',
+                warnings: 'Dianjurkan penggunaan jangka pendek dengan dosis efektif terkecil.'
+            },
+            {
+                id: 'levodopa-250',
+                name: 'Levodopa + Carbidopa (200mg + 50mg)',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Levoben, Madopar, Carbidopa-Levodopa',
+                strength: 'Tablet 250 mg',
+                usage: '3-4 kali sehari 1/2 hingga 1 tablet sesudah makan sesuai jadwal saraf.',
+                indications: 'Terapi penyakit Parkinson primer dan sindrom Parkinsonisme.',
+                sideEffects: 'Diskinesia (gerakan tak sadar), halusinasi, mual muntah, hipotensi.',
+                warnings: 'Jangan menghentikan konsumsi obat secara mendadak (risiko sindrom penarikan saraf).'
+            },
+            {
+                id: 'meloxicam-7.5',
+                name: 'Meloxicam 7.5 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Mobic, Hexcam, Meloxicam',
+                strength: 'Tablet 7.5 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan.',
+                indications: 'Artritis reumatoid, osteoarthritis aktif fase eksaserbasi.',
+                sideEffects: 'Nyeri perut, diare ringan, pusing, edema tungkai bawah.',
+                warnings: 'Gunakan dosis sekecil mungkin. Kontraindikasi pada penderita asma sensitif aspirin.'
+            },
+            {
+                id: 'meloxicam-15',
+                name: 'Meloxicam 15 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Mobic 15, Hexcam 15, Meloxicam',
+                strength: 'Tablet 15 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan.',
+                indications: 'Artritis reumatoid berat, ankilosing spondilitis kronik.',
+                sideEffects: 'Tukak lambung, pendarahan saluran cerna (pemakaian lama), peningkatan enzim hati.',
+                warnings: 'Wajib diawasi jika pasien memiliki riwayat hipertensi atau penyakit jantung.'
+            },
+            {
+                id: 'na-diklofenak-50',
+                name: 'Natrium Diklofenak 50 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Voltaren, Cataflam, Kloflam, Diclofenac Sodium',
+                strength: 'Tablet Salut Enterik 50 mg',
+                usage: '2-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Nyeri pasca bedah, artritis gout akut, rheumatoid arthritis, osteoarthritis.',
+                sideEffects: 'Nyeri epigastrium, mual muntah, tukak lambung, pusing.',
+                warnings: 'Tablet enterik harus ditelan utuh, tidak boleh digerus atau dibelah.'
+            },
+            {
+                id: 'paracetamol-500',
+                name: 'Paracetamol 500 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Panadol, Sanmol, Biogesic, Paracetamol',
+                strength: 'Tablet 500 mg',
+                usage: '3-4 kali sehari 1 tablet bila demam atau nyeri. Maksimal 8 tablet sehari.',
+                indications: 'Meredakan nyeri ringan-sedang, menurunkan demam.',
+                sideEffects: 'Reaksi alergi kulit (sangat jarang), hepatotoksisitas pada dosis berlebih.',
+                warnings: 'Jangan mengonsumsi obat batuk/pilek lain yang juga mengandung paracetamol.'
+            },
+            {
+                id: 'pregabalin-75',
+                name: 'Pregabalin 75 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Lyrica, Alpentin PG, Pregabalin',
+                strength: 'Kapsul 75 mg',
+                usage: '2 kali sehari 1 kapsul, sebelum atau sesudah makan.',
+                indications: 'Nyeri neuropatik diabetik, fibromyalgia, kecemasan umum.',
+                sideEffects: 'Pusing berputar, mengantuk, mulut kering, edema perifer.',
+                warnings: 'Jangan menghentikan obat tiba-tiba, harus bertahap (tapering off) minimal 1 minggu.'
+            },
+            {
+                id: 'pregabalin-150',
+                name: 'Pregabalin 150 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Lyrica 150, Pregabalin 150',
+                strength: 'Kapsul 150 mg',
+                usage: '2 kali sehari 1 kapsul.',
+                indications: 'Nyeri neuropatik berat, terapi tambahan kejang parsial dewasa.',
+                sideEffects: 'Penglihatan kabur, vertigo, gangguan konsentrasi, berat badan naik.',
+                warnings: 'Gunakan dengan hati-hati pada pasien dengan riwayat gagal jantung kongestif.'
+            },
+            {
+                id: 'propranolol-10',
+                name: 'Propranolol HCl 10 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Inderal, Farmadral, Propranolol',
+                strength: 'Tablet 10 mg',
+                usage: '2-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Pencegahan migrain, kontrol tremor esensial, regulasi takikardia.',
+                sideEffects: 'Bradikardia, dingin pada kaki/tangan, gangguan tidur, lemas.',
+                warnings: 'Kontraindikasi mutlak pada penderita asma bronkial berat.'
+            },
+            {
+                id: 'propranolol-40',
+                name: 'Propranolol HCl 40 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Inderal 40, Propranolol 40',
+                strength: 'Tablet 40 mg',
+                usage: '2 kali sehari 1/2 hingga 1 tablet.',
+                indications: 'Hipertensi esensial, angina pektoris, pencegahan pendarahan varises esofagus.',
+                sideEffects: 'Disfungsi ereksi, bronkospasme, kelelahan fisik.',
+                warnings: 'Jangan menghentikan konsumsi obat secara mendadak pada pasien jantung iskemik.'
+            },
+            {
+                id: 'topiramate-50',
+                name: 'Topiramate 50 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Topamax, Topiramate',
+                strength: 'Tablet 50 mg',
+                usage: '2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Pencegahan migrain kronis, terapi kejang epilepsi parsial/umum.',
+                sideEffects: 'Penurunan berat badan drastis, kesemutan (parestesia), kelelahan.',
+                warnings: 'Minumlah banyak air putih untuk menurunkan risiko pembentukan batu ginjal.'
+            },
+            {
+                id: 'tramadol-50',
+                name: 'Tramadol HCl 50 mg',
+                category: 'Sistem Saraf & Nyeri',
+                brands: 'Tramal, Centram, Tramadol',
+                strength: 'Kapsul 50 mg',
+                usage: '2-3 kali sehari 1 kapsul sesudah makan, hanya dikonsumsi saat nyeri parah.',
+                indications: 'Pereda nyeri sedang-berat (nyeri paska operasi, nyeri kanker).',
+                sideEffects: 'Mengantuk berat, mual muntah, sembelit, mulut kering, ketergantungan.',
+                warnings: 'Opioid lemah. Hindari mengemudikan kendaraan atau meminum alkohol.'
+            },
+
+            // --- KESEHATAN JIWA & PENENANG ---
+            {
+                id: 'alprazolam-0.25',
+                name: 'Alprazolam 0.25 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Xanax, Alganax, Apazol, Alprazolam',
+                strength: 'Tablet 0.25 mg',
+                usage: '2-3 kali sehari 1 tablet sesuai anjuran psikiater.',
+                indications: 'Terapi jangka pendek kecemasan (ansietas) ringan-sedang.',
+                sideEffects: 'Mengantuk, kelelahan, mulut kering, ketergantungan.',
+                warnings: 'Golongan Psikotropika. Potensi ketergantungan fisik dan psikis jika disalahgunakan.'
+            },
+            {
+                id: 'alprazolam-0.5',
+                name: 'Alprazolam 0.5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Xanax 0.5, Alganax 0.5, Apazol 0.5',
+                strength: 'Tablet 0.5 mg',
+                usage: '1-3 kali sehari 1 tablet sesuai instruksi psikiater.',
+                indications: 'Ansietas sedang-berat, gangguan kecemasan umum.',
+                sideEffects: 'Mengantuk berat, pusing berputar, gangguan koordinasi (ataksia).',
+                warnings: 'Hindari mengoperasikan mesin atau mengemudikan kendaraan saat menggunakan obat ini.'
+            },
+            {
+                id: 'alprazolam-1',
+                name: 'Alprazolam 1 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Xanax 1, Alganax 1, Alprazolam',
+                strength: 'Tablet 1 mg',
+                usage: 'Disarankan dikonsumsi menjelang tidur malam.',
+                indications: 'Gangguan kecemasan umum berat, terapi jangka pendek gangguan panik.',
+                sideEffects: 'Sedasi mendalam, amnesia anterograd, konstipasi, penurunan konsentrasi.',
+                warnings: 'Wajib melalui pengawasan psikiater. Tapering off mutlak diperlukan saat penghentian obat.'
+            },
+            {
+                id: 'amitriptyline-25',
+                name: 'Amitriptyline HCl 25 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Amitriptyline, Laroxyl',
+                strength: 'Tablet Salut Selaput 25 mg',
+                usage: '1 kali sehari 1 tablet sebelum tidur malam.',
+                indications: 'Terapi gangguan depresi mayor, kontrol nyeri neuropatik kronis.',
+                sideEffects: 'Mulut kering, pandangan kabur, konstipasi, mengantuk berat, takikardia.',
+                warnings: 'Antidepresan trisiklik. Hati-hati jika pasien memiliki riwayat glaukoma.'
+            },
+            {
+                id: 'carbamazepine-200',
+                name: 'Carbamazepine 200 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Tegretol, Bamgetol, Carbamazepine',
+                strength: 'Tablet 200 mg',
+                usage: '2-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Kejang epilepsi tonik-klonik, trigeminal neuralgia (nyeri saraf wajah ekstrem).',
+                sideEffects: 'Pusing, kantuk, mual, ataksia, ruam kulit gatal.',
+                warnings: 'Waspadai ruam kulit hebat (Stevens-Johnson). Segera laporkan jika timbul luka/sariawan parah.'
+            },
+            {
+                id: 'clobazam-10',
+                name: 'Clobazam 10 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Frisium, Clofritis, Clobazam',
+                strength: 'Tablet 10 mg',
+                usage: '1-2 kali sehari 1/2 hingga 1 tablet.',
+                indications: 'Kecemasan parah akut, terapi tambahan pencegahan kejang sekunder.',
+                sideEffects: 'Sakit kepala, sedasi, mulut kering, lemas.',
+                warnings: 'Benzodiazepin psikotropika. Tidak ditujukan untuk penggunaan jangka panjang berbulan-bulan.'
+            },
+            {
+                id: 'clonazepam-0.5',
+                name: 'Clonazepam 0.5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Rivotril 0.5, Clonazepam',
+                strength: 'Tablet 0.5 mg',
+                usage: '1-2 kali sehari 1 tablet sesuai petunjuk dokter.',
+                indications: 'Terapi gangguan panik, epilepsi anak, kejang mioklonik.',
+                sideEffects: 'Mengantuk, kebingungan mental, gangguan memori jangka pendek.',
+                warnings: 'Jangan menghentikan obat tiba-tiba untuk mencegah kejang status epileptikus.'
+            },
+            {
+                id: 'clonazepam-2',
+                name: 'Clonazepam 2 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Rivotril 2, Clonazepam',
+                strength: 'Tablet 2 mg',
+                usage: '1 kali sehari 1 tablet di malam hari sebelum tidur.',
+                indications: 'Kejang epilepsi refrakter berat, spasme otot rangka hebat.',
+                sideEffects: 'Sedasi mendalam, koordinasi terganggu, depresi pernapasan (dosis tinggi).',
+                warnings: 'Dilarang keras meminum alkohol selama masa terapi.'
+            },
+            {
+                id: 'clozapine-25',
+                name: 'Clozapine 25 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Clozaril 25, Sizoril 25, Clorilex',
+                strength: 'Tablet 25 mg',
+                usage: '1-2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Skizofrenia refrakter berat (yang kebal dengan antipsikotik lainnya).',
+                sideEffects: 'Hipersalivasi (liur berlebih saat tidur), mengantuk berat, peningkatan berat badan.',
+                warnings: 'Wajib melakukan cek darah berkala untuk memantau leukosit (risiko agranulositosis).'
+            },
+            {
+                id: 'clozapine-100',
+                name: 'Clozapine 100 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Clozaril 100, Sizoril 100',
+                strength: 'Tablet 100 mg',
+                usage: '1-2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Terapi lanjutan skizofrenia refrakter kronik.',
+                sideEffects: 'Sembelit parah, takikardia, sedasi, risiko kejang pada dosis tinggi.',
+                warnings: 'Lakukan pemantauan klinis fungsi jantung dan hematologi secara ketat.'
+            },
+            {
+                id: 'diazepam-2',
+                name: 'Diazepam 2 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Valium, Valisanbe, Stesolid, Diazepam',
+                strength: 'Tablet 2 mg',
+                usage: '2-4 kali sehari 1 tablet sesudah makan.',
+                indications: 'Terapi kecemasan, kejang otot rangka, profilaksis kejang demam.',
+                sideEffects: 'Kantuk, kelemahan motorik, ataksia, hipotensi.',
+                warnings: 'Potensi kecanduan fisik jika dikonsumsi sembarangan tanpa resep dokter.'
+            },
+            {
+                id: 'diazepam-5',
+                name: 'Diazepam 5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Valium 5, Valisanbe 5, Stesolid 5',
+                strength: 'Tablet 5 mg',
+                usage: '1-2 kali sehari 1 tablet, disarankan malam hari.',
+                indications: 'Kecemasan parah akut, kejang, sedasi pre-bedah.',
+                sideEffects: 'Sedasi mendalam, lemas otot, pusing berputar.',
+                warnings: 'Hindari aktivitas berat setelah minum obat. Psikotropika Golongan IV.'
+            },
+            {
+                id: 'donepezil-5',
+                name: 'Donepezil HCl 5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Aricept, Fordesia, Donepezil',
+                strength: 'Tablet Salut Selaput 5 mg',
+                usage: '1 kali sehari 1 tablet sebelum tidur malam.',
+                indications: 'Terapi gejala demensia ringan-sedang pada penderita Alzheimer.',
+                sideEffects: 'Mual muntah, diare, insomnia, kram otot rangka.',
+                warnings: 'Gunakan dengan perhatian khusus jika pasien mengidap gangguan irama jantung.'
+            },
+            {
+                id: 'duloxetine-30',
+                name: 'Duloxetine HCl 30 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Cymbalta 30, Duloxetine',
+                strength: 'Kapsul Lepas Lambat 30 mg',
+                usage: '1 kali sehari 1 kapsul di pagi hari.',
+                indications: 'Depresi mayor, nyeri neuropatik diabetik kronik, kecemasan umum.',
+                sideEffects: 'Mual, mulut kering, insomnia, pusing, keringat berlebih.',
+                warnings: 'Jangan membuka atau mengunyah isi kapsul lepas lambat ini.'
+            },
+            {
+                id: 'duloxetine-60',
+                name: 'Duloxetine HCl 60 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Cymbalta 60',
+                strength: 'Kapsul Lepas Lambat 60 mg',
+                usage: '1 kali sehari 1 kapsul.',
+                indications: 'Terapi nyeri muskuloskeletal kronis, kecemasan sosial kronik.',
+                sideEffects: 'Konstipasi, nafsu makan berkurang, kantuk ringan.',
+                warnings: 'Pantau tekanan darah berkala karena dapat memicu kenaikan tensi.'
+            },
+            {
+                id: 'escitalopram-10',
+                name: 'Escitalopram Oxalate 10 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Cipralex, Elpram, Escitalopram',
+                strength: 'Tablet Salut Selaput 10 mg',
+                usage: '1 kali sehari 1 tablet, pagi atau malam hari.',
+                indications: 'Depresi mayor, gangguan panik, kecemasan sosial.',
+                sideEffects: 'Mual, libido menurun, insomnia, mulut kering.',
+                warnings: 'Antidepresan golongan SSRI. Laporkan jika muncul ide bunuh diri di awal terapi.'
+            },
+            {
+                id: 'fluoxetine-20',
+                name: 'Fluoxetine HCl 20 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Prozac, Kalxetin, Antipres, Fluoxetine',
+                strength: 'Kapsul / Tablet 20 mg',
+                usage: '1 kali sehari 1 kapsul di pagi hari bersama makan.',
+                indications: 'Gangguan depresi mayor, bulimia nervosa, gangguan obsesif-kompulsif (OCD).',
+                sideEffects: 'Kecemasan awal, tremor gatal, insomnia, mual.',
+                warnings: 'Disukai diminum pagi hari karena memiliki efek stimulatif ringan.'
+            },
+            {
+                id: 'haloperidol-1.5',
+                name: 'Haloperidol 1.5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Haldol, Govotil, Lodomer, Haloperidol',
+                strength: 'Tablet 1.5 mg',
+                usage: '2-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Terapi gejala skizofrenia akut/kronik, agitasi motorik.',
+                sideEffects: 'Kekakuan otot (Parkinsonisme), gemetar, gelisah tak bisa diam (akatisia).',
+                warnings: 'Antipsikotik tipikal generasi lama. Berisiko memicu efek samping motorik berat.'
+            },
+            {
+                id: 'haloperidol-5',
+                name: 'Haloperidol 5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Haldol 5, Govotil 5, Haloperidol',
+                strength: 'Tablet 5 mg',
+                usage: '2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Skizofrenia akut, agresi berat tidak terkontrol.',
+                sideEffects: 'Distonia akut (kaku leher/rahang), tardive dyskinesia.',
+                warnings: 'Sering diresepkan bersama Trihexyphenidyl untuk mengatasi kaku otot.'
+            },
+            {
+                id: 'imipramine-25',
+                name: 'Imipramine HCl 25 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Tofranil, Imipramine',
+                strength: 'Tablet 25 mg',
+                usage: '1-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Depresi, terapi tambahan mengompol malam hari pada anak (enuresis).',
+                sideEffects: 'Sedasi, hipotensi, mulut kering, sembelit, pandangan buram.',
+                warnings: 'Gunakan dengan sangat hati-hati pada pasien lanjut usia.'
+            },
+            {
+                id: 'lorazepam-0.5',
+                name: 'Lorazepam 0.5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Ativan, Merlopam, Lorazepam',
+                strength: 'Tablet 0.5 mg',
+                usage: '2-3 kali sehari 1 tablet sesuai resep ketat.',
+                indications: 'Gangguan kecemasan sedang, sedasi ringan paska trauma.',
+                sideEffects: 'Kantuk, ataksia, kelemahan, kebingungan mental.',
+                warnings: 'Jangan mengemudi atau meminum alkohol selama masa terapi.'
+            },
+            {
+                id: 'lorazepam-1',
+                name: 'Lorazepam 1 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Ativan 1, Merlopam 1, Lorazepam',
+                strength: 'Tablet 1 mg',
+                usage: '1-2 kali sehari 1 tablet, disukai malam hari.',
+                indications: 'Gangguan kecemasan umum, insomnia terkait kecemasan berat.',
+                sideEffects: 'Mengantuk berat, kelemahan otot rangka, disorientasi.',
+                warnings: 'Penggunaan di atas 2 minggu memerlukan dosis penghentian bertahap.'
+            },
+            {
+                id: 'lorazepam-2',
+                name: 'Lorazepam 2 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Ativan 2, Merlopam 2, Lorazepam',
+                strength: 'Tablet 2 mg',
+                usage: '1 kali sehari 1 tablet menjelang tidur.',
+                indications: 'Kecemasan parah ekstrem, premedikasi anestesi bedah.',
+                sideEffects: 'Amnesia anterograd, depresi pernapasan ringan.',
+                warnings: 'Dibutuhkan resep psikiatri ketat. Berisiko tinggi penyalahgunaan.'
+            },
+            {
+                id: 'olanzapine-5',
+                name: 'Olanzapine 5 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Zyprexa, Onzapin, Olanzapine',
+                strength: 'Tablet Salut Selaput 5 mg',
+                usage: '1 kali sehari 1 tablet pada malam hari.',
+                indications: 'Skizofrenia, mania bipolar fase akut.',
+                sideEffects: 'Peningkatan berat badan drastis, mengantuk berat, sembelit.',
+                warnings: 'Waspadai peningkatan gula darah (risiko menginduksi diabetes melitus).'
+            },
+            {
+                id: 'olanzapine-10',
+                name: 'Olanzapine 10 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Zyprexa 10, Onzapin 10, Olanzapine',
+                strength: 'Tablet Salut Selaput 10 mg',
+                usage: '1 kali sehari 1 tablet di malam hari.',
+                indications: 'Mencegah kekambuhan episode manik pada bipolar.',
+                sideEffects: 'Hiperlipidemia, kenaikan nafsu makan ekstrim, sindrom metabolik.',
+                warnings: 'Evaluasi rutin profil lipid dan lingkar perut secara periodik.'
+            },
+            {
+                id: 'phenobarbital-30',
+                name: 'Phenobarbital 30 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Sibital, Phenobarbital',
+                strength: 'Tablet 30 mg',
+                usage: '1-2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Kontrol kejang epilepsi grand mal, sedatif penenang.',
+                sideEffects: 'Mengantuk berat, nistagmus, depresi mental, ataksia.',
+                warnings: 'Obat golongan barbiturat. Indeks terapi sempit, awasi ketergantungan.'
+            },
+            {
+                id: 'phenytoin-100',
+                name: 'Phenytoin Sodium 100 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Dilantin, Kutoin, Phenytoin',
+                strength: 'Kapsul 100 mg',
+                usage: '2-3 kali sehari 1 kapsul sesudah makan.',
+                indications: 'Epilepsi tonik-klonik umum, kejang parsial kompleks.',
+                sideEffects: 'Penebalan gusi (hiperplasia gingiva), nistagmus, hirsutisme.',
+                warnings: 'Sikat gigi dengan bersih untuk menekan efek bengkak gusi.'
+            },
+            {
+                id: 'quetiapine-25',
+                name: 'Quetiapine Fumarate 25 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Seroquel 25, Q-Pin 25',
+                strength: 'Tablet Salut Selaput 25 mg',
+                usage: '1 kali sehari 1 tablet sebelum tidur malam.',
+                indications: 'Insomnia terkait kecemasan bipolar, skizofrenia awal.',
+                sideEffects: 'Mulut kering, pusing ortostatik, konstipasi, kantuk berat.',
+                warnings: 'Biasa diresepkan dosis rendah untuk mengatasi insomnia refrakter.'
+            },
+            {
+                id: 'quetiapine-100',
+                name: 'Quetiapine Fumarate 100 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Seroquel 100, Q-Pin 100, Quetiapine',
+                strength: 'Tablet Salut Selaput 100 mg',
+                usage: '1-2 kali sehari 1 tablet di malam hari.',
+                indications: 'Episode depresi bipolar mayor, pemeliharaan skizofrenia.',
+                sideEffects: 'Takikardia, penambahan berat badan, kenaikan gula darah.',
+                warnings: 'Gunakan dengan hati-hati jika memiliki riwayat penyakit jantung.'
+            },
+            {
+                id: 'risperidone-2',
+                name: 'Risperidone 2 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Risperdal, Persidal, Nofretil, Risperidone',
+                strength: 'Tablet Salut Selaput 2 mg',
+                usage: '1-2 kali sehari 1 tablet, sebelum/sesudah makan.',
+                indications: 'Terapi skizofrenia akut, mania bipolar.',
+                sideEffects: 'Kaku otot ringan, gelisah, hiperprolaktinemia (payudara membesar/ASI keluar).',
+                warnings: 'Antipsikotik atipikal dengan efek samping motorik yang lebih minimal.'
+            },
+            {
+                id: 'sertraline-50',
+                name: 'Sertraline HCl 50 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Zoloft, Fridep, Zerlin, Sertraline',
+                strength: 'Tablet Salut Selaput 50 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan pagi/malam.',
+                indications: 'Depresi mayor, gangguan panik, PTSD, kecemasan sosial.',
+                sideEffects: 'Diare, mual, disfungsi seksual, insomnia, mulut kering.',
+                warnings: 'Jangan diminum bersama obat MAOI karena risiko Sindrom Serotonin.'
+            },
+            {
+                id: 'trihexyphenidyl-2',
+                name: 'Trihexyphenidyl HCl 2 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Artane, Arkine, Hexymer, Trihexyphenidyl',
+                strength: 'Tablet 2 mg',
+                usage: '2-3 kali sehari 1/2 hingga 1 tablet sesudah makan.',
+                indications: 'Kekakuan otot (efek ekstrapiramidal) akibat obat penenang/antipsikotik, Parkinson.',
+                sideEffects: 'Mulut kering (sangat umum), pandangan kabur, konstipasi, sulit kencing.',
+                warnings: 'Dapat memicu glaukoma. Kontraindikasi bagi penderita pembesaran prostat.'
+            },
+            {
+                id: 'valproate-250',
+                name: 'Asam Valproat / Sodium Valproate 250 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Depakene, Depakote, Ikalep, Valproic Acid',
+                strength: 'Tablet Salut Enterik 250 mg',
+                usage: '2-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Epilepsi kejang parsial/umum, penstabil suasana hati bipolar.',
+                sideEffects: 'Mual muntah, rambut rontok sementara, penambahan berat badan.',
+                warnings: 'Sangat teratogenik (kontraindikasi bagi wanita hamil/merencanakan kehamilan).'
+            },
+            {
+                id: 'valproate-500',
+                name: 'Sodium Valproate ER 500 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Depakote ER 500, Ikalep 500',
+                strength: 'Tablet Lepas Lambat (ER) 500 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan malam, telan utuh.',
+                indications: 'Epilepsi kompleks, mania bipolar kronis.',
+                sideEffects: 'Kantuk di pagi hari, dispepsia, trombositopenia ringan.',
+                warnings: 'Jangan mengunyah atau menghancurkan tablet lepas lambat.'
+            },
+            {
+                id: 'zolpidem-10',
+                name: 'Zolpidem Tartrate 10 mg',
+                category: 'Kesehatan Jiwa & Penenang',
+                brands: 'Stilnox, Zolmia, Zolpidem',
+                strength: 'Tablet Salut Selaput 10 mg',
+                usage: '1 kali sehari 1 tablet tepat sebelum tidur malam.',
+                indications: 'Terapi jangka pendek insomnia parah yang merusak aktivitas harian.',
+                sideEffects: 'Halusinasi, pusing pagi hari, amnesia tidur (sleepwalking).',
+                warnings: 'Hanya dikonsumsi jika Anda memiliki waktu tidur minimal 7-8 jam.'
+            },
+
+            // --- DIABETES, HORMON & KANKER ---
+            {
+                id: 'acarbose-100',
+                name: 'Acarbose 100 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Glucobay 100, Acarbose',
+                strength: 'Tablet 100 mg',
+                usage: '3 kali sehari 1 tablet, wajib dikunyah bersama suapan pertama makanan.',
+                indications: 'Terapi diabetes melitus tipe 2 untuk menekan lonjakan gula darah pasca-makan.',
+                sideEffects: 'Kembung, sering buang angin (flatulensi), diare, nyeri perut.',
+                warnings: 'Harus dikonsumsi bersama suapan pertama nasi/makanan utama untuk bekerja optimal.'
+            },
+            {
+                id: 'insulin-detemir',
+                name: 'Analog Insulin Detemir (Levemir)',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Levemir Flexpen',
+                strength: 'Cairan Injeksi Pen 100 IU/mL (3 mL)',
+                usage: 'Disuntikkan secara subkutan (bawah kulit paha/perut) 1 kali sehari, disukai malam hari jam yang sama.',
+                indications: 'Diabetes Melitus tipe 1 dan tipe 2 kontrol gula darah puasa (basal).',
+                sideEffects: 'Hipoglikemia, lipodistrofi (penebalan kulit tempat suntikan).',
+                warnings: 'Jangan mencampur insulin ini dengan jenis insulin lain. Simpan pen cadangan di lemari es.'
+            },
+            {
+                id: 'insulin-glargine',
+                name: 'Analog Insulin Glargine 100 IU (Lantus)',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Lantus SoloStar, Sansulin Log, Basaglar',
+                strength: 'Cairan Injeksi Pen 100 IU/mL (3 mL)',
+                usage: 'Disuntikkan subkutan 1 kali sehari pada jam yang sama (kerja panjang 24 jam).',
+                indications: 'Diabetes Melitus dependen insulin (tipe 1 dan tipe 2 lanjutan).',
+                sideEffects: 'Hipoglikemia, edema ringan, gangguan penglihatan sementara.',
+                warnings: 'Dilarang keras menyuntikkan ke dalam pembuluh darah langsung (intravena).'
+            },
+            {
+                id: 'insulin-glargine-300',
+                name: 'Analog Insulin Glargine 300 IU (Toujeo)',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Toujeo SoloStar 300',
+                strength: 'Cairan Injeksi Pen 300 IU/mL (1.5 mL)',
+                usage: 'Disuntikkan subkutan 1 kali sehari pada jam yang sama sesuai arahan spesialis.',
+                indications: 'Diabetes tipe 1/2 dengan kebutuhan insulin basal konsentrasi tinggi.',
+                sideEffects: 'Hipoglikemia, reaksi alergi lokal di tempat penyuntikan.',
+                warnings: 'Kekuatan sediaan ini lebih pekat daripada insulin standar 100 IU. Perhatikan konversi dosis.'
+            },
+            {
+                id: 'insulin-aspart',
+                name: 'Analog Insulin Aspart (Novorapid)',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Novorapid Flexpen',
+                strength: 'Cairan Injeksi Pen 100 IU/mL (3 mL)',
+                usage: 'Disuntikkan subkutan 5-10 menit SEBELUM makan utama (kerja cepat).',
+                indications: 'Diabetes tipe 1 dan 2 kontrol gula darah sehabis makan.',
+                sideEffects: 'Hipoglikemia cepat jika makan tertunda, gatal di lokasi suntikan.',
+                warnings: 'Pastikan karbohidrat telah tersedia di meja sebelum menyuntikkan obat ini.'
+            },
+            {
+                id: 'insulin-lispro',
+                name: 'Analog Insulin Lispro (Humalog)',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Humalog Flexpen, Fiasp',
+                strength: 'Cairan Injeksi Pen 100 IU/mL (3 mL)',
+                usage: 'Disuntikkan subkutan tepat sesaat sebelum atau segera setelah makan.',
+                indications: 'Diabetes melitus kontrol ultra-cepat glukosa pasca makan.',
+                sideEffects: 'Keringat dingin, gemetar, lapar mendadak.',
+                warnings: 'Selalu rotasi area suntikan untuk mencegah benjolan jaringan lemak.'
+            },
+            {
+                id: 'anastrozole-1',
+                name: 'Anastrozole 1 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Arimidex, Anastrozole',
+                strength: 'Tablet Salut Selaput 100 mg',
+                usage: '1 kali sehari 1 tablet sebelum/sesudah makan.',
+                indications: 'Terapi kanker payudara stadium lanjut pada wanita pasca-menopause.',
+                sideEffects: 'Hot flashes (panas mendadak), nyeri sendi, kelelahan, osteoporosis.',
+                warnings: 'Dapat menurunkan kepadatan mineral tulang secara bertahap.'
+            },
+            {
+                id: 'azathioprine-50',
+                name: 'Azathioprine 50 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Imuran, Azathioprine',
+                strength: 'Tablet 50 mg',
+                usage: '1-2 kali sehari 1 tablet sesudah makan.',
+                indications: 'Pencegahan penolakan organ transplantasi ginjal, penyakit autoimun Lupus berat.',
+                sideEffects: 'Supresi sumsum tulang (leukopenia, anemia), peningkatan risiko infeksi.',
+                warnings: 'Dibutuhkan cek hitung darah lengkap berkala selama terapi.'
+            },
+            {
+                id: 'gliclazide-80',
+                name: 'Gliclazide 80 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Diamicron, Pedon, Gliclazide',
+                strength: 'Tablet 80 mg',
+                usage: '1-2 kali sehari 1 tablet, dikonsumsi saat sarapan pagi.',
+                indications: 'Diabetes melitus tipe 2 yang tidak terkontrol diet saja.',
+                sideEffects: 'Hipoglikemia, dispepsia, ruam kemerahan kulit.',
+                warnings: 'Waspadai interaksi jika dikonsumsi bersama antijamur miconazole.'
+            },
+            {
+                id: 'glimepiride-1',
+                name: 'Glimepiride 1 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Amaryl, Metrix, Glimell',
+                strength: 'Tablet 1 mg',
+                usage: '1 kali sehari 1 tablet, segera sebelum atau saat sarapan.',
+                indications: 'Diabetes melitus tipe 2 kontrol gula darah awal.',
+                sideEffects: 'Hipoglikemia (pusing, gemetar, keringat dingin), gangguan penglihatan sementara.',
+                warnings: 'Selalu siapkan permen atau air gula untuk mengatasi tanda hipoglikemia.'
+            },
+            {
+                id: 'glimepiride-2',
+                name: 'Glimepiride 2 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Amaryl 2, Metrix 2, Glimell 2',
+                strength: 'Tablet 2 mg',
+                usage: '1 kali sehari 1 tablet sesaat sebelum makan utama pagi.',
+                indications: 'Diabetes melitus tipe 2 kontrol gula darah puasa.',
+                sideEffects: 'Hipoglikemia, sakit kepala, peningkatan berat badan.',
+                warnings: 'Melewatkan waktu makan setelah minum obat ini sangat berisiko hipoglikemia.'
+            },
+            {
+                id: 'glimepiride-3',
+                name: 'Glimepiride 3 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Amaryl 3, Metrix 3, Glimepiride',
+                strength: 'Tablet 3 mg',
+                usage: '1 kali sehari 1 tablet saat sarapan.',
+                indications: 'Diabetes tipe 2 yang memerlukan eskalasi dosis sulfonilurea.',
+                sideEffects: 'Hipoglikemia mendadak, peningkatan enzim hati.',
+                warnings: 'Gunakan dengan hati-hati pada pasien gangguan ginjal ringan.'
+            },
+            {
+                id: 'glimepiride-4',
+                name: 'Glimepiride 4 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Amaryl 4, Metrix 4, Glimepiride',
+                strength: 'Tablet 4 mg',
+                usage: '1 kali sehari 1 tablet di pagi hari.',
+                indications: 'Diabetes tipe 2 dosis tinggi terkontrol.',
+                sideEffects: 'Hipoglikemia berat, trombositopenia, anemia hemolitik (jarang).',
+                warnings: 'Monitor nilai HbA1c penderita secara rutin setiap 3 bulan.'
+            },
+            {
+                id: 'glipizide-5',
+                name: 'Glipizide 5 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Minidiab, Glipizide',
+                strength: 'Tablet 5 mg',
+                usage: '1-2 kali sehari 1 tablet, diminum 30 menit sebelum makan.',
+                indications: 'Terapi diabetes melitus tipe 2 rilis cepat.',
+                sideEffects: 'Hipoglikemia, pusing, mual lambung.',
+                warnings: 'Harus diminum tepat waktu sebelum makan agar tidak memicu drop gula darah.'
+            },
+            {
+                id: 'gliquidone-30',
+                name: 'Gliquidone 30 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Glurenorm, Gliquidone',
+                strength: 'Tablet 30 mg',
+                usage: '1-3 kali sehari 1 tablet, dikonsumsi sebelum makan pagi.',
+                indications: 'Diabetes tipe 2 pada pasien dengan gangguan ginjal (aman karena diekskresi lewat empedu).',
+                sideEffects: 'Hipoglikemia ringan, ruam kulit gatal.',
+                warnings: 'Merupakan jenis obat diabetes paling aman untuk pasien gangguan ginjal.'
+            },
+            {
+                id: 'letrozole-2.5',
+                name: 'Letrozole 2.5 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Femara, Letrozole',
+                strength: 'Tablet Salut Selaput 2.5 mg',
+                usage: '1 kali sehari 1 tablet sebelum/sesudah makan.',
+                indications: 'Terapi kanker payudara post-menopause hormon-reseptor positif.',
+                sideEffects: 'Nyeri sendi, keringat malam berlebih, kolesterol naik.',
+                warnings: 'Hanya ditujukan untuk wanita pasca-menopause.'
+            },
+            {
+                id: 'levothyroxine-50',
+                name: 'Levothyroxine Sodium 50 mcg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Euthyrox 50, Thyrax 50',
+                strength: 'Tablet 50 mcg',
+                usage: '1 kali sehari 1 tablet pagi hari, 30-60 menit sebelum sarapan (perut kosong).',
+                indications: 'Terapi pengganti hormon tiroid pada penderita Hipotiroidisme.',
+                sideEffects: 'Jantung berdebar (palpitasi), gemetar, insomnia, kecemasan.',
+                warnings: 'Wajib dikonsumsi saat perut kosong hanya dengan air putih untuk penyerapan optimal.'
+            },
+            {
+                id: 'levothyroxine-100',
+                name: 'Levothyroxine Sodium 100 mcg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Euthyrox 100, Thyrax 100',
+                strength: 'Tablet 100 mcg',
+                usage: '1 kali sehari 1 tablet saat perut kosong pagi hari.',
+                indications: 'Hipotiroidisme berat, supresi TSH pada kanker tiroid.',
+                sideEffects: 'Gejala hipertiroidisme (gemetar, keringat berlebih, berat badan turun).',
+                warnings: 'Lakukan tes fungsi tiroid (TSH dan Free T4) secara berkala.'
+            },
+            {
+                id: 'medroxyprogesterone-5',
+                name: 'Medroxyprogesterone Acetate 5 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Provera, Medroxyprogesterone',
+                strength: 'Tablet 5 mg',
+                usage: '1 kali sehari 1-2 tablet sesudah makan.',
+                indications: 'Pendarahan uterus disfungsional, amenore sekunder, endometriosis.',
+                sideEffects: 'Nyeri payudara, sakit kepala, retensi cairan, haid tidak teratur.',
+                warnings: 'Gunakan dengan hati-hati jika memiliki riwayat pembekuan darah.'
+            },
+            {
+                id: 'metformin-500',
+                name: 'Metformin HCl 500 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Glucophage, Glumin, Metformin',
+                strength: 'Tablet 500 mg',
+                usage: '2-3 kali sehari 1 tablet, bersama atau segera sesudah makan.',
+                indications: 'Terapi lini pertama Diabetes Melitus tipe 2 (terutama berat badan berlebih).',
+                sideEffects: 'Gangguan pencernaan (mual, muntah, diare, nyeri perut), rasa logam di mulut.',
+                warnings: 'Kontraindikasi pada penderita gangguan fungsi ginjal berat (GFR < 30 mL/menit).'
+            },
+            {
+                id: 'metformin-850',
+                name: 'Metformin HCl 850 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Glucophage 850, Glumin 850',
+                strength: 'Tablet 850 mg',
+                usage: '2 kali sehari 1 tablet bersama/sesudah makan.',
+                indications: 'Diabetes tipe 2 dewasa dosis sedang.',
+                sideEffects: 'Kembung, mual, diare sementara di awal terapi.',
+                warnings: 'Waspadai risiko asidosis laktat jika dikonsumsi dalam keadaan dehidrasi.'
+            },
+            {
+                id: 'metformin-1000',
+                name: 'Metformin HCl XR 1000 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Glucophage XR 1000, Metformin XR',
+                strength: 'Tablet Lepas Lambat (XR) 1000 mg',
+                usage: '1 kali sehari 1 tablet bersama makan malam, telan utuh.',
+                indications: 'Diabetes tipe 2 dengan toleransi lambung yang lebih baik (efek samping minimal).',
+                sideEffects: 'Diare ringan awal, mual.',
+                warnings: 'Jangan memotong, membelah, atau mengunyah tablet lepas lambat ini.'
+            },
+            {
+                id: 'methotrexate-2.5',
+                name: 'Methotrexate 2.5 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Emthexate, Methotrexate',
+                strength: 'Tablet 2.5 mg',
+                usage: 'HANYA 1 kali SEMINGGU (misal: tiap Senin 3 tablet sekaligus) sesudah makan.',
+                indications: 'Terapi kanker payudara, leukemia; psoriasis, rheumatoid arthritis autoimun parah.',
+                sideEffects: 'Sariawan mulut, mual, gangguan fungsi hati, kerontokan rambut.',
+                warnings: 'SANGAT PENTING: Jangan dikonsumsi harian! Kesalahan minum harian berakibat keracunan fatal.'
+            },
+            {
+                id: 'methyldopa-250',
+                name: 'Methyldopa 250 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Dopamet, Methyldopa',
+                strength: 'Tablet Salut Selaput 250 mg',
+                usage: '2-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Hipertensi pada wanita hamil (Preeklampsia / Gestasional).',
+                sideEffects: 'Mengantuk, edema tungkai, hidung tersumbat, anemia hemolitik (jarang).',
+                warnings: 'Merupakan obat antihipertensi paling aman dan teruji untuk janin.'
+            },
+            {
+                id: 'mycophenolate-500',
+                name: 'Mycophenolate Mofetil 500 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Cellcept, Myfortic',
+                strength: 'Tablet 500 mg',
+                usage: '2 kali sehari 1-2 tablet sesudah makan.',
+                indications: 'Pencegahan penolakan organ transplantasi ginjal, Lupus Nefritis.',
+                sideEffects: 'Diare, infeksi saluran kemih, penurunan leukosit (leukopenia).',
+                warnings: 'Sangat teratogenik. Wanita subur wajib menggunakan kontrasepsi ganda.'
+            },
+            {
+                id: 'pioglitazone-15',
+                name: 'Pioglitazone HCl 15 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Actos 15, Deculin 15, Pioglitazone',
+                strength: 'Tablet 15 mg',
+                usage: '1 kali sehari 1 tablet, sebelum/sesudah makan.',
+                indications: 'Diabetes tipe 2 meningkatkan sensitivitas insulin sel tubuh.',
+                sideEffects: 'Kenaikan berat badan, edema (retensi cairan), risiko patah tulang.',
+                warnings: 'Kontraindikasi kuat pada penderita gagal jantung kongestif.'
+            },
+            {
+                id: 'pioglitazone-30',
+                name: 'Pioglitazone HCl 30 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Actos 30, Deculin 30, Pioglitazone',
+                strength: 'Tablet 30 mg',
+                usage: '1 kali sehari 1 tablet.',
+                indications: 'Diabetes tipe 2 tidak terkontrol dengan metformin saja.',
+                sideEffects: 'Edema paha/kaki, gangguan penglihatan sementara.',
+                warnings: 'Laporkan segera jika kaki membengkak berat atau sesak napas.'
+            },
+            {
+                id: 'ptu-100',
+                name: 'Propylthiouracil (PTU) 100 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Propylthiouracil Generik',
+                strength: 'Tablet 100 mg',
+                usage: '3 kali sehari 1 tablet (tiap 8 jam), sesudah makan.',
+                indications: 'Terapi hipertiroidisme (kelebihan hormon tiroid).',
+                sideEffects: 'Ruam kulit gatal, demam, agranulositosis (sel darah putih drop), gangguan hati.',
+                warnings: 'Segera periksa ke dokter jika mengalami radang tenggorokan hebat disertai demam tinggi.'
+            },
+            {
+                id: 'tacrolimus-1',
+                name: 'Tacrolimus 1 mg',
+                category: 'Diabetes, Hormon & Kanker',
+                brands: 'Prograf 1, Grafix 1',
+                strength: 'Kapsul 1 mg',
+                usage: '2 kali sehari 1 kapsul saat perut kosong (1 jam sebelum / 2 jam sesudah makan).',
+                indications: 'Imunosupresan kuat mencegah penolakan transplantasi organ.',
+                sideEffects: 'Tremor tangan, gangguan ginjal, hipertensi, kenaikan gula darah.',
+                warnings: 'Kadar obat dalam darah harus dipantau rutin secara berkala.'
+            },
+
+            // --- LAMBUNG & PENCERNAAN ---
+            {
+                id: 'antasida-kunyah',
+                name: 'Antasida DOEN',
+                category: 'Lambung & Pencernaan',
+                brands: 'Promag, Mylanta, Antasida',
+                strength: 'Tablet Kunyah',
+                usage: '3-4 kali sehari 1-2 tablet, dikonsumsi 1 jam sebelum makan (wajib dikunyah).',
+                indications: 'Meredakan nyeri ulu hati, gastritis, kelebihan asam lambung.',
+                sideEffects: 'Sembelit, diare ringan, kram perut.',
+                warnings: 'Beri jeda minimal 2 jam dengan obat lainnya agar penyerapan obat lain tidak terhambat.'
+            },
+            {
+                id: 'domperidone-10',
+                name: 'Domperidone 10 mg',
+                category: 'Lambung & Pencernaan',
+                brands: 'Vometa, Vesperum, Motilium, Domperidone',
+                strength: 'Tablet 10 mg',
+                usage: '3 kali sehari 1 tablet, 15-30 menit sebelum makan.',
+                indications: 'Meredakan mual muntah akut, gangguan dispepsia fungsional.',
+                sideEffects: 'Sakit kepala, mulut kering, kram usus ringan.',
+                warnings: 'Gunakan dengan hati-hati pada pasien gangguan fungsi hati.'
+            },
+            {
+                id: 'lactulose-sirup',
+                name: 'Lactulose Sirup',
+                category: 'Lambung & Pencernaan',
+                brands: 'Duphalac, Lantulos, Constipen',
+                strength: 'Sirup 3.335 g / 5 mL',
+                usage: '1-2 kali sehari 15 mL sesudah makan.',
+                indications: 'Terapi konstipasi kronis (sembelit), ensefalopati hepatik.',
+                sideEffects: 'Kembung, buang angin berlebih, kram perut.',
+                warnings: 'Efek obat biasanya baru terasa optimal setelah 24-48 jam.'
+            },
+            {
+                id: 'lansoprazole-30',
+                name: 'Lansoprazole 30 mg',
+                category: 'Lambung & Pencernaan',
+                brands: 'Prosogan, Lapraz, Lasogan, Lansoprazole',
+                strength: 'Kapsul 30 mg',
+                usage: '1 kali sehari 1 kapsul pagi hari sebelum makan.',
+                indications: 'Tukak lambung jinak, GERD, esofagitis erosif.',
+                sideEffects: 'Diare ringan, pusing, mulut kering.',
+                warnings: 'Kapsul harus ditelan utuh, jangan dikunyah.'
+            },
+            {
+                id: 'metoclopramide-10',
+                name: 'Metoclopramide HCl 10 mg',
+                category: 'Lambung & Pencernaan',
+                brands: 'Primperan, Sotatic, Metoclopramide',
+                strength: 'Tablet 10 mg',
+                usage: '3 kali sehari 1 tablet, 30 menit sebelum makan.',
+                indications: 'Gastroparesis diabetik (pengosongan lambung lambat), pencegahan mual muntah.',
+                sideEffects: 'Mengantuk, gelisah, gejala motorik ekstra piramidal.',
+                warnings: 'Jangan digunakan jika dicurigai ada sumbatan atau pendarahan lambung.'
+            },
+            {
+                id: 'omeprazole-20',
+                name: 'Omeprazole 20 mg',
+                category: 'Lambung & Pencernaan',
+                brands: 'Losec, Pumpitor, Prilos, Omeprazole',
+                strength: 'Kapsul 20 mg',
+                usage: '1-2 kali sehari 1 kapsul, 30-60 menit sebelum makan.',
+                indications: 'Tukak lambung/duodenum, GERD, refluks asam lambung.',
+                sideEffects: 'Sakit kepala, diare, kembung, mual.',
+                warnings: 'Pemakaian jangka panjang (bertahun-tahun) dapat menurunkan serapan Vitamin B12.'
+            },
+            {
+                id: 'ranitidine-150',
+                name: 'Ranitidine HCl 150 mg',
+                category: 'Lambung & Pencernaan',
+                brands: 'Zantac, Rantin, Radin',
+                strength: 'Tablet 150 mg',
+                usage: '2 kali sehari 1 tablet, 30 menit sebelum makan pagi dan malam.',
+                indications: 'Hipersekresi asam lambung, tukak lambung kronis.',
+                sideEffects: 'Sakit kepala, pusing, sembelit.',
+                warnings: 'Dosis disesuaikan jika pasien memiliki gangguan ginjal.'
+            },
+            {
+                id: 'sucralfate-susp',
+                name: 'Sucralfate Suspensi',
+                category: 'Lambung & Pencernaan',
+                brands: 'Ulsanic, Neciblok, Sucralfate',
+                strength: 'Cairan Suspensi 500 mg / 5 mL',
+                usage: '4 kali sehari 10 mL (saat perut kosong, 1 jam sebelum makan).',
+                indications: 'Melapisi dinding lambung yang luka akibat gastritis atau tukak lambung.',
+                sideEffects: 'Sembelit (konstipasi - efek samping utama), mual.',
+                warnings: 'Kocok dahulu sebelum diminum. Beri jeda jika minum obat maag antasida.'
+            },
+            {
+                id: 'udca-250',
+                name: 'Ursodeoxycholic Acid (UDCA) 250 mg',
+                category: 'Lambung & Pencernaan',
+                brands: 'Urdafalk, Estazor, Ursochol',
+                strength: 'Kapsul 250 mg',
+                usage: '2-3 kali sehari 1 kapsul sesudah makan.',
+                indications: 'Melarutkan batu empedu kolesterol berukuran kecil-sedang.',
+                sideEffects: 'Diare, gatal seluruh tubuh, feses lembek.',
+                warnings: 'Tidak dapat melarutkan batu empedu kapur (kalsifikasi).'
+            },
+
+            // --- ANTIBIOTIK & INFEKSI ---
+            {
+                id: 'cefadroxil-500',
+                name: 'Cefadroxil Monohydrate 500 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Longacef, Bidicef, Cefadroxil',
+                strength: 'Kapsul 500 mg',
+                usage: '2 kali sehari 1 kapsul sesudah makan. Wajib dihabiskan.',
+                indications: 'Infeksi saluran pernapasan, infeksi kulit, infeksi kemih akibat bakteri.',
+                sideEffects: 'Mual muntah, diare, gatal hipersensitivitas.',
+                warnings: 'Wajib dihabiskan untuk mencegah resistensi kuman. Hati-hati jika alergi penisilin.'
+            },
+            {
+                id: 'cefixime-100',
+                name: 'Cefixime 100 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Cefspan, Ceptik, Fixacep',
+                strength: 'Kapsul 100 mg',
+                usage: '2 kali sehari 1 kapsul (tiap 12 jam) sesudah makan. Wajib dihabiskan.',
+                indications: 'Infeksi saluran kemih, faringitis, otitis media, bronkitis.',
+                sideEffects: 'Diare, feses encer, pusing, nyeri perut.',
+                warnings: 'Gunakan hati-hati jika pasien sensitif obat golongan sefalosporin.'
+            },
+            {
+                id: 'cefixime-200',
+                name: 'Cefixime 200 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Cefspan 200, Fixacep 200',
+                strength: 'Kapsul 200 mg',
+                usage: '1-2 kali sehari 1 kapsul. Wajib dihabiskan.',
+                indications: 'Demam tifoid (tipus), infeksi saluran napas berat.',
+                sideEffects: 'Diare, gangguan pencernaan, sakit kepala.',
+                warnings: 'Dosis disesuaikan jika penderita memiliki gangguan ginjal.'
+            },
+            {
+                id: 'erythromycin-500',
+                name: 'Erythromycin Stearate 500 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Erysanbe 500, Erythromycin',
+                strength: 'Tablet 500 mg',
+                usage: '4 kali sehari 1 tablet (tiap 6 jam) sesudah makan. Wajib dihabiskan.',
+                indications: 'Infeksi bakteri pada penderita yang alergi Penicillin.',
+                sideEffects: 'Kram perut hebat, mual muntah, diare.',
+                warnings: 'Dapat mempengaruhi konduksi jantung (perpanjangan interval QT) jika berinteraksi.'
+            },
+            {
+                id: 'ethambutol-500',
+                name: 'Ethambutol HCl 500 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Kalbutol, Bacbutol, Ethambutol',
+                strength: 'Tablet 500 mg',
+                usage: '1 kali sehari 2-3 tablet (sekaligus) pagi hari bersama obat TBC.',
+                indications: 'Terapi kombinasi penyakit Tuberkulosis (TBC).',
+                sideEffects: 'Neuritis optik (gangguan ketajaman penglihatan, buta warna merah-hijau).',
+                warnings: 'Segera laporkan ke dokter mata jika terjadi penurunan penglihatan.'
+            },
+            {
+                id: 'itraconazole-100',
+                name: 'Itraconazole 100 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Sporanox, Funazole, Itraconazole',
+                strength: 'Kapsul 100 mg',
+                usage: '1-2 kali sehari 1 kapsul, segera sesudah makan utama.',
+                indications: 'Infeksi jamur sistemik, mikosis kuku kaki/tangan.',
+                sideEffects: 'Sakit kepala, dispepsia, ruam kemerahan, gangguan fungsi hati.',
+                warnings: 'Obat memerlukan suasana asam lambung untuk diserap optimal.'
+            },
+            {
+                id: 'ketoconazole-200',
+                name: 'Ketoconazole 200 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Mycoral, Zoloral, Ketoconazole',
+                strength: 'Tablet 200 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan.',
+                indications: 'Infeksi jamur kulit berat (panu, kurap) yang resisten terapi luar.',
+                sideEffects: 'Mual muntah, gatal, kerusakan hati (jarang tapi berat).',
+                warnings: 'Hanya digunakan jika obat antijamur lain yang lebih aman tidak efektif.'
+            },
+            {
+                id: 'levofloxacin-500',
+                name: 'Levofloxacin 500 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Cravit, Levoxal, Levofloxacin',
+                strength: 'Tablet Salut Selaput 500 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan. Wajib dihabiskan.',
+                indications: 'Pneumonia komunitas, infeksi kemih berat, sinusitis akut.',
+                sideEffects: 'Nyeri tendon (tendonitis), pusing, diare.',
+                warnings: 'Hentikan obat jika timbul nyeri urat mendadak pada pergelangan kaki.'
+            },
+            {
+                id: 'metronidazole-500',
+                name: 'Metronidazole 500 mg',
+                category: 'Antibiotik & Infeksi',
+                brands: 'Flagyl, Dumozol, Metronidazole',
+                strength: 'Tablet 500 mg',
+                usage: '3 kali sehari 1 tablet sesudah makan. Wajib dihabiskan.',
+                indications: 'Infeksi amuba (disentri), Trichomoniasis, bakteri anaerob.',
+                sideEffects: 'Rasa logam tidak enak di mulut, mual, urin gelap.',
+                warnings: 'Dilarang minum alkohol selama terapi (risiko pusing detak jantung berdebar parah).'
+            },
+
+            // --- GINJAL & ASAM URAT ---
+            {
+                id: 'allopurinol-100',
+                name: 'Allopurinol 100 mg',
+                category: 'Ginjal & Asam Urat',
+                brands: 'Zyloric, Sinoric, Puric, Allopurinol',
+                strength: 'Tablet 100 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan pagi/siang. Minum banyak air.',
+                indications: 'Menurunkan kadar asam urat darah pada penderita Gout kronis.',
+                sideEffects: 'Gangguan pencernaan, ruam kulit alergi, kantuk.',
+                warnings: 'Hentikan segera jika gatal/timbul ruam kulit (waspada Stevens-Johnson).'
+            },
+            {
+                id: 'allopurinol-300',
+                name: 'Allopurinol 300 mg',
+                category: 'Ginjal & Asam Urat',
+                brands: 'Zyloric 300, Sinoric 300, Allopurinol',
+                strength: 'Tablet 300 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan siang.',
+                indications: 'Hiperurisemia primer dan sekunder berat, tofi asam urat.',
+                sideEffects: 'Pruritus, mual, peningkatan kadar enzim transaminase hati.',
+                warnings: 'Hindari memulai konsumsi Allopurinol saat serangan asam urat sedang akut.'
+            },
+            {
+                id: 'asam-traneksamat-500',
+                name: 'Asam Traneksamat 500 mg',
+                category: 'Ginjal & Asam Urat',
+                brands: 'Kalnex, Tranexamic Acid, Plamin',
+                strength: 'Tablet 500 mg',
+                usage: '3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Terapi dan pencegahan perdarahan, menoragia.',
+                sideEffects: 'Mual muntah, diare, pusing gatal.',
+                warnings: 'Kontraindikasi kuat jika memiliki riwayat pembekuan darah aktif.'
+            },
+            {
+                id: 'colchicine-0.5',
+                name: 'Colchicine 0.5 mg',
+                category: 'Ginjal & Asam Urat',
+                brands: 'Recofol, Colchicine',
+                strength: 'Tablet 0.5 mg',
+                usage: '1-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Terapi serangan asam urat (gout) fase akut.',
+                sideEffects: 'Diare hebat, mual muntah (tanda pembatasan dosis).',
+                warnings: 'Hentikan obat segera jika diare mulai terjadi.'
+            },
+            {
+                id: 'sevelamer-800',
+                name: 'Sevelamer Carbonate 800 mg',
+                category: 'Ginjal & Asam Urat',
+                brands: 'Renvela, Sevelamer Carbonate',
+                strength: 'Tablet Salut Selaput 800 mg',
+                usage: '3 kali sehari 1 tablet, wajib bersamaan saat makan nasi.',
+                indications: 'Mengikat fosfat pada pasien gagal ginjal kronik hemodialisis.',
+                sideEffects: 'Kembung, mual muntah, sembelit parah.',
+                warnings: 'Tablet harus ditelan utuh saat makan, jangan digerus.'
+            },
+            {
+                id: 'tamsulosin-0.4',
+                name: 'Tamsulosin HCl 0.4 mg',
+                category: 'Ginjal & Asam Urat',
+                brands: 'Harnal D, Harnal GITS 0.4',
+                strength: 'Tablet Lepas Lambat (GITS) 0.4 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan pagi, telan utuh.',
+                indications: 'Terapi pembesaran prostat jinak (BPH) melancarkan urin.',
+                sideEffects: 'Pusing, ejakulasi abnormal, hidung tersumbat.',
+                warnings: 'Waspadai pusing saat bangun posisi duduk mendadak.'
+            },
+            {
+                id: 'terazosin-2',
+                name: 'Terazosin HCl 2 mg',
+                category: 'Ginjal & Asam Urat',
+                brands: 'Hytrin, Hytroz, Terazosin',
+                strength: 'Tablet 2 mg',
+                usage: '1 kali sehari 1 tablet menjelang tidur malam.',
+                indications: 'Gejala BPH, terapi tambahan hipertensi.',
+                sideEffects: 'Hipotensi postural berat di awal terapi, takikardia.',
+                warnings: 'Dosis pertama wajib diminum tepat saat ingin tidur malam.'
+            },
+
+            // --- PERNAPASAN & ALERGI ---
+            {
+                id: 'cetirizine-10',
+                name: 'Cetirizine Di-HCl 10 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Ryzen, Incidal-OD, Ozen, Cetirizine',
+                strength: 'Tablet Salut Selaput 10 mg',
+                usage: '1 kali sehari 1 tablet, sebaiknya malam hari sebelum tidur.',
+                indications: 'Rinitis alergi, urtikaria (gatal kaligata), alergi debu/dingin.',
+                sideEffects: 'Kantuk ringan, mulut kering, kelelahan.',
+                warnings: 'Hindari minum alkohol bersamaan karena memperkuat efek kantuk.'
+            },
+            {
+                id: 'loratadine-10',
+                name: 'Loratadine 10 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Claritin, Cronitin, Inclarin, Loratadine',
+                strength: 'Tablet 10 mg',
+                usage: '1 kali sehari 1 tablet, sebelum/sesudah makan.',
+                indications: 'Rinitis alergi bersin-bersin, urtikaria gatal kronik.',
+                sideEffects: 'Sakit kepala, mulut kering, mengantuk ringan (jarang).',
+                warnings: 'Tetap waspada jika Anda harus mengemudikan kendaraan.'
+            },
+            {
+                id: 'methylprednisolone-4',
+                name: 'Methylprednisolone 4 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Medixon, Lameson, Lexidron',
+                strength: 'Tablet 4 mg',
+                usage: '2-3 kali sehari 1 tablet sesudah makan.',
+                indications: 'Peradangan asma bronkial berat, eksaserbasi alergi rinitis, penyakit autoimun.',
+                sideEffects: 'Wajah bulat (moon face), nafsu makan naik, gangguan lambung.',
+                warnings: 'Jangan menghentikan konsumsi obat secara mendadak jika sudah dipakai jangka lama.'
+            },
+            {
+                id: 'methylprednisolone-8',
+                name: 'Methylprednisolone 8 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Medixon 8, Lameson 8, Methylprednisolone',
+                strength: 'Tablet 8 mg',
+                usage: '1-2 kali sehari 1 tablet sesudah makan pagi.',
+                indications: 'Inflamasi imunologi, rheumatoid arthritis, dermatitis eksim parah.',
+                sideEffects: 'Kerentanan infeksi naik, gangguan tidur, gula darah melonjak.',
+                warnings: 'Ikuti arahan dosis tapering off jika terapi akan dihentikan.'
+            },
+            {
+                id: 'methylprednisolone-16',
+                name: 'Methylprednisolone 16 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Lameson 16, Medixon 16',
+                strength: 'Tablet 16 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan pagi.',
+                indications: 'Krisis inflamasi ekstrem, autoimun sistemik.',
+                sideEffects: 'Osteoporosis (pemakaian lama), retensi cairan, glaukoma.',
+                warnings: 'Dosis tinggi memerlukan kontrol fungsi metabolik berkala.'
+            },
+            {
+                id: 'nac-200',
+                name: 'N-Acetylcysteine 200 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Fluimucil, Nalitik, Acetylcysteine',
+                strength: 'Kapsul 200 mg',
+                usage: '3 kali sehari 1 kapsul sesudah makan.',
+                indications: 'Pengencer dahak kental pada bronkitis, emfisema pernapasan.',
+                sideEffects: 'Mual muntah, sesak napas (bronkospasme pada asma).',
+                warnings: 'Gunakan dengan hati-hati jika memiliki riwayat asma bronkial aktif.'
+            },
+            {
+                id: 'salbutamol-2',
+                name: 'Salbutamol Sulfate 2 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Ventolin, Astharol, Lasal, Salbutamol',
+                strength: 'Tablet 2 mg',
+                usage: '3-4 kali sehari 1-2 tablet sebelum makan.',
+                indications: 'Pelega asma bronkial, bronkitis kronis, emfisema.',
+                sideEffects: 'Tangan gemetar halus (tremor), jantung berdebar, kram otot.',
+                warnings: 'Hati-hati penderita hipertiroidisme, hipertensi, atau penyakit jantung.'
+            },
+            {
+                id: 'salbutamol-4',
+                name: 'Salbutamol Sulfate 4 mg',
+                category: 'Pernapasan & Alergi',
+                brands: 'Ventolin 4, Astharol 4, Lasal 4',
+                strength: 'Tablet 4 mg',
+                usage: '3 kali sehari 1 tablet sebelum makan.',
+                indications: 'Pelega napas penyempitan bronkus sedang.',
+                sideEffects: 'Tremor otot, detak jantung cepat, sakit kepala.',
+                warnings: 'Dosis tinggi rentan memicu gemetar tangan dan palpitasi dada.'
+            },
+
+            // --- VITAMIN & SUPLEMEN ---
+            {
+                id: 'asam-folat-1',
+                name: 'Asam Folat 1 mg',
+                category: 'Vitamin & Suplemen',
+                brands: 'Folavit 1, Asam Folat',
+                strength: 'Tablet 1 mg',
+                usage: '1 kali sehari 1 tablet sesudah makan.',
+                indications: 'Pencegahan anemia defisiensi folat, suplemen ibu hamil.',
+                sideEffects: 'Mual ringan, kembung (sangat jarang).',
+                warnings: 'Konsultasikan dosis yang tepat jika dikonsumsi bersama antikejang Phenytoin.'
+            },
+            {
+                id: 'asam-folat-5',
+                name: 'Asam Folat 5 mg',
+                category: 'Vitamin & Suplemen',
+                brands: 'Folavit 5, Asam Folat',
+                strength: 'Tablet 5 mg',
+                usage: '1 kali sehari 1 tablet.',
+                indications: 'Anemia megaloblastik berat, pencegahan cacat tabung saraf janin.',
+                sideEffects: 'Gangguan tidur ringan pada dosis sangat tinggi.',
+                warnings: 'Beri tahu dokter jika Anda memiliki riwayat defisiensi Vit B12.'
+            },
+            {
+                id: 'vit-b-complex',
+                name: 'Vitamin B Kompleks',
+                category: 'Vitamin & Suplemen',
+                brands: 'Becom-C, Vitamin B Complex',
+                strength: 'Tablet Salut Gula',
+                usage: '1 kali sehari 1-2 tablet setelah makan pagi.',
+                indications: 'Pencegahan kekurangan Vit B, menjaga kesehatan sel saraf.',
+                sideEffects: 'Urin berwarna kuning pekat (efek normal Vitamin B2).',
+                warnings: 'Suplemen tidak menggantikan asupan gizi harian seimbang.'
+            },
+            {
+                id: 'vit-c-500',
+                name: 'Vitamin C 500 mg',
+                category: 'Vitamin & Suplemen',
+                brands: 'Vicee, Vitacimin, Vitamin C',
+                strength: 'Tablet 500 mg',
+                usage: '1 kali sehari 1 tablet setelah makan.',
+                indications: 'Memelihara daya tahan tubuh, pemulihan pasca sakit.',
+                sideEffects: 'Nyeri lambung pada penderita maag sensitif.',
+                warnings: 'Batasi penggunaan jika Anda rentan memiliki riwayat batu ginjal.'
+            }
+        ];
+
+        let selectedCategory = ''; 
+        let searchTerm = '';
+        let sortOrder = 'az';
+        let favoriteMedicines = [];
+
+        window.onload = function() {
+            loadFavorites();
+            generateCategoryButtons();
+            updateFavoritesCounter();
+            renderMedicines();
+        };
+
+        function loadFavorites() {
+            try {
+                const stored = localStorage.getItem('kiwari_fav_drugs');
+                if (stored) {
+                    favoriteMedicines = JSON.parse(stored);
+                }
+            } catch (e) {
+                console.error("Gagal memuat favorit dari penyimpanan lokal:", e);
+                favoriteMedicines = [];
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem('kiwari_fav_drugs', JSON.stringify(favoriteMedicines));
+            } catch (e) {
+                console.error("Gagal menyimpan favorit:", e);
+            }
+        }
+
+        // Generate tombol kategori dan hitung total obat dinamis
+        function generateCategoryButtons() {
+            const categories = [...new Set(medicineDatabase.map(item => item.category))];
+            const listContainer = document.getElementById('category-list');
+            
+            let html = `
+                <button 
+                    onclick="selectCategory('semua')" 
+                    id="cat-btn-semua"
+                    class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-between bg-white text-slate-700 hover:bg-teal-50 border border-slate-100"
+                >
+                    <span><i class="fa-solid fa-list mr-2 text-kiwari-500"></i>Semua Obat</span>
+                    <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full text-xs font-bold border border-slate-200">${medicineDatabase.length}</span>
+                </button>
+            `;
+
+            categories.forEach(cat => {
+                const count = medicineDatabase.filter(item => item.category === cat).length;
+                const safeId = cat.replace(/[\s&,]+/g, '-').toLowerCase();
+                html += `
+                    <button 
+                        onclick="selectCategory('${cat}')" 
+                        id="cat-btn-${safeId}"
+                        class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-between bg-white text-slate-700 hover:bg-teal-50 border border-slate-100"
+                    >
+                        <span class="truncate"><i class="fa-solid fa-prescription-bottle mr-2 text-kiwari-500"></i>${cat}</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full text-xs font-bold border border-slate-200 shrink-0">${count}</span>
+                    </button>
+                `;
+            });
+
+            listContainer.innerHTML = html;
+        }
+
+        function renderMedicines() {
+            const grid = document.getElementById('medicine-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultCountText = document.getElementById('drug-results-count');
+            const currentTitleText = document.getElementById('current-category-title');
+
+            document.querySelectorAll('#category-list button').forEach(btn => {
+                btn.classList.remove('bg-kiwari-600', 'text-white', 'border-kiwari-600');
+                btn.classList.add('bg-white', 'text-slate-700', 'border-slate-100');
+                const badge = btn.querySelector('span:last-child');
+                if (badge) {
+                    badge.classList.remove('bg-kiwari-700', 'text-teal-100');
+                    badge.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+
+            let filtered = [...medicineDatabase];
+
+            if (selectedCategory === 'favorites') {
+                filtered = filtered.filter(item => favoriteMedicines.includes(item.id));
+                currentTitleText.innerHTML = `<i class="fa-solid fa-star text-amber-500 mr-2"></i>Daftar Obat Terfavorit Anda`;
+                updateCategoryActiveUI('favorites');
+            } else if (selectedCategory === 'semua') {
+                currentTitleText.textContent = "Seluruh Formularium Obat RSUD Kiwari";
+                updateCategoryActiveUI('semua');
+            } else if (selectedCategory !== '') {
+                filtered = filtered.filter(item => item.category === selectedCategory);
+                currentTitleText.textContent = selectedCategory;
+                updateCategoryActiveUI(selectedCategory);
+            } else {
+                if (searchTerm.trim() === '') {
+                    grid.classList.add('hidden');
+                    emptyState.classList.remove('hidden');
+                    resultCountText.textContent = 'Klik menu "Kategori Terapi" di samping untuk menelusuri obat.';
+                    currentTitleText.textContent = "Silakan Pilih Kategori";
+                    return;
+                }
+                currentTitleText.textContent = "Hasil Pencarian Obat Mandiri";
+            }
+
+            if (searchTerm.trim() !== '') {
+                const query = searchTerm.toLowerCase().trim();
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(query) || 
+                    item.brands.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query) ||
+                    item.indications.toLowerCase().includes(query)
+                );
+                currentTitleText.textContent = `Pencarian: "${searchTerm}"`;
+            }
+
+            filtered.sort((a, b) => {
+                const nameA = a.name.toLowerCase();
+                const nameB = b.name.toLowerCase();
+                if (sortOrder === 'az') {
+                    return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
+                } else {
+                    return nameA > nameB ? -1 : nameA < nameB ? 1 : 0;
+                }
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.querySelector('h4').textContent = "Obat Tidak Ditemukan";
+                emptyState.querySelector('p').innerHTML = "Kami tidak menemukan kecocokan data untuk kata kunci tersebut. Coba gunakan kata kunci generik lain seperti <em>Allopurinol, Alprazolam, Asam Mefenamat, Captopril, atau Metformin</em>.";
+                resultCountText.textContent = "Menampilkan 0 obat.";
+            } else {
+                emptyState.classList.add('hidden');
+                grid.classList.remove('hidden');
+                resultCountText.textContent = `Menampilkan ${filtered.length} obat ditemukan.`;
+
+                let gridHtml = '';
+                filtered.forEach(drug => {
+                    const isFav = favoriteMedicines.includes(drug.id);
+                    gridHtml += `
+                        <div class="bg-white rounded-2xl border border-slate-200/60 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+                            <div class="px-5 pt-5 pb-2 flex items-center justify-between gap-2">
+                                <span class="bg-kiwari-50 text-kiwari-700 text-[10px] font-bold px-2.5 py-1 rounded-full border border-kiwari-100 uppercase tracking-wider truncate">
+                                    ${drug.category}
+                                </span>
+                                <button onclick="toggleFavorite('${drug.id}')" class="text-slate-300 hover:text-amber-500 transition-colors p-1" title="Favorit">
+                                    <i class="${isFav ? 'fa-solid fa-star text-amber-400' : 'fa-regular fa-star'} text-lg"></i>
+                                </button>
+                            </div>
+
+                            <div class="px-5 py-2 flex-grow">
+                                <h4 class="font-title font-extrabold text-slate-800 text-lg leading-snug hover:text-kiwari-600 cursor-pointer" onclick="openModal('${drug.id}')">
+                                    ${drug.name}
+                                </h4>
+                                <p class="text-xs text-slate-400 mt-1 truncate italic">
+                                    Merek: ${drug.brands}
+                                </p>
+                            </div>
+
+                            <div class="px-5 py-2">
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                    <strong>Indikasi:</strong> ${drug.indications}
+                                </p>
+                            </div>
+
+                            <div class="px-5 pb-5 pt-3 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-slate-400">
+                                    <i class="fa-solid fa-vial text-kiwari-500 mr-1"></i> ${drug.strength}
+                                </span>
+                                <button onclick="openModal('${drug.id}')" class="bg-white hover:bg-kiwari-50 text-kiwari-600 border border-kiwari-100 hover:border-kiwari-300 font-bold text-xs px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5">
+                                    Baca Aturan <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML = gridHtml;
+            }
+        }
+
+        function updateCategoryActiveUI(targetCategory) {
+            const safeId = targetCategory.replace(/[\s&,]+/g, '-').toLowerCase();
+            const btn = document.getElementById(`cat-btn-${safeId}`);
+            if (btn) {
+                btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-100');
+                btn.classList.add('bg-kiwari-600', 'text-white', 'border-kiwari-600');
+                const badge = btn.querySelector('span:last-child');
+                if (badge) {
+                    badge.classList.remove('bg-slate-100', 'text-slate-600');
+                    badge.classList.add('bg-kiwari-700', 'text-teal-100');
+                }
+            }
+        }
+
+        function selectCategory(categoryName) {
+            selectedCategory = categoryName;
+            if (window.innerWidth < 1024) {
+                toggleCategoryAccordion(true); 
+            }
+            renderMedicines();
+            const container = document.getElementById('main-content-obat');
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function handleSearch(value) {
+            searchTerm = value;
+            if (value.trim() !== '') {
+                selectedCategory = ''; 
+            }
+            renderMedicines();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            searchTerm = '';
+            renderMedicines();
+            showToast("Bilah pencarian telah dibersihkan", "info");
+        }
+
+        function handleSort(order) {
+            sortOrder = order;
+            renderMedicines();
+        }
+
+        function toggleFavoritesView() {
+            if (selectedCategory === 'favorites') {
+                selectedCategory = 'semua';
+                showToast("Menampilkan seluruh obat kembali", "info");
+            } else {
+                selectedCategory = 'favorites';
+                searchTerm = '';
+                document.getElementById('search-input').value = '';
+                showToast("Menampilkan daftar obat favorit Anda", "success");
+            }
+            renderMedicines();
+        }
+
+        function toggleFavorite(id) {
+            const index = favoriteMedicines.indexOf(id);
+            const drug = medicineDatabase.find(item => item.id === id);
+            
+            if (index === -1) {
+                favoriteMedicines.push(id);
+                showToast(`"${drug.name}" ditambahkan ke favorit`, "success");
+            } else {
+                favoriteMedicines.splice(index, 1);
+                showToast(`"${drug.name}" dihapus dari favorit`, "info");
+            }
+            
+            saveFavorites();
+            updateFavoritesCounter();
+            renderMedicines();
+
+            const modal = document.getElementById('medicine-modal');
+            if (!modal.classList.contains('hidden')) {
+                updateModalFavoriteButtonState(id);
+            }
+        }
+
+        function updateFavoritesCounter() {
+            const counter = document.getElementById('fav-count');
+            const toggleBtn = document.getElementById('favorite-toggle-btn');
+            
+            if (favoriteMedicines.length > 0) {
+                counter.textContent = favoriteMedicines.length;
+                counter.classList.remove('hidden');
+                toggleBtn.classList.add('border-rose-200', 'bg-rose-50/50', 'text-rose-600');
+            } else {
+                counter.classList.add('hidden');
+                toggleBtn.classList.remove('border-rose-200', 'bg-rose-50/50', 'text-rose-600');
+            }
+        }
+
+        function openModal(id) {
+            const drug = medicineDatabase.find(item => item.id === id);
+            if (!drug) return;
+
+            document.getElementById('modal-badge').textContent = drug.category;
+            document.getElementById('modal-drug-name').textContent = drug.name;
+            document.getElementById('modal-brands').innerHTML = `<i class="fa-solid fa-tag mr-1 text-teal-200"></i> Nama Dagang: ${drug.brands}`;
+            document.getElementById('modal-strength').textContent = drug.strength;
+            document.getElementById('modal-usage').textContent = drug.usage;
+            document.getElementById('modal-indications').textContent = drug.indications;
+            document.getElementById('modal-side-effects').textContent = drug.sideEffects;
+            document.getElementById('modal-warnings').textContent = drug.warnings;
+
+            const favBtn = document.getElementById('modal-fav-btn');
+            favBtn.setAttribute('onclick', `toggleFavorite('${drug.id}')`);
+            updateModalFavoriteButtonState(drug.id);
+
+            const modal = document.getElementById('medicine-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateModalFavoriteButtonState(id) {
+            const isFav = favoriteMedicines.includes(id);
+            const favBtn = document.getElementById('modal-fav-btn');
+            
+            if (isFav) {
+                favBtn.innerHTML = `<i class="fa-solid fa-star text-amber-500 animate-bounce"></i> Hapus Favorit`;
+                favBtn.className = "flex items-center gap-2 text-sm text-amber-700 bg-amber-50 hover:bg-amber-100 px-4 py-2 rounded-lg border border-amber-200 transition-all font-semibold";
+            } else {
+                favBtn.innerHTML = `<i class="fa-regular fa-star text-slate-400"></i> Tambah Favorit`;
+                favBtn.className = "flex items-center gap-2 text-sm text-slate-600 hover:text-kiwari-600 px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-100 transition-all";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('medicine-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function toggleCategoryAccordion(forceClose = false) {
+            const container = document.getElementById('category-list-container');
+            const chevron = document.getElementById('accordion-chevron');
+            const badge = document.getElementById('accordion-badge');
+
+            if (container.classList.contains('hidden') && !forceClose) {
+                container.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                badge.textContent = "Tutup";
+            } else {
+                container.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+                badge.textContent = "Buka";
+            }
+        }
+
+        function toggleDagusibu() {
+            const content = document.getElementById('dagusibu-content');
+            const chevron = document.getElementById('dagusibu-chevron');
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                content.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+
+            if (type === 'success') {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+            } else if (type === 'info') {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-info text-blue-400"></i>`;
+            } else {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-exclamation text-rose-400"></i>`;
+            }
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
